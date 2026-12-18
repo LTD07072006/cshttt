@@ -1,0 +1,257 @@
+{
+  "dataset": "gsc_v2",
+  "split": "testing",
+  "data_seed": 59185,
+  "data": {
+    "samples": 4890,
+    "labels": [
+      "unknown",
+      "silence",
+      "yes",
+      "no",
+      "up",
+      "down",
+      "left",
+      "right",
+      "on",
+      "off",
+      "stop",
+      "go"
+    ],
+    "records_sha256": "bb6e95d8408cc524dcecdc24ceaa5d009d9a021a3effa33da3ed283b8c48bd11",
+    "order_sha256": "bba75f81c241d80b9683a013aaf5d6097f96e07a30d80bffe68974e6cdd2a6a1",
+    "split_sha256": {
+      "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+      "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+    }
+  },
+  "exact_path_checks": [
+    {
+      "states": 2,
+      "frames": 2,
+      "temperature": 0.25,
+      "paths": 1,
+      "max_score_error": 0.0,
+      "max_gradient_error": 2.384185791015625e-07
+    },
+    {
+      "states": 3,
+      "frames": 7,
+      "temperature": 0.37,
+      "paths": 35,
+      "max_score_error": 1.1920928955078125e-07,
+      "max_gradient_error": 1.9371509552001953e-07
+    },
+    {
+      "states": 5,
+      "frames": 12,
+      "temperature": 1.0,
+      "paths": 792,
+      "max_score_error": 1.7881393432617188e-07,
+      "max_gradient_error": 1.6391277313232422e-07
+    }
+  ],
+  "cpu": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+  "torch": "2.8.0+cpu",
+  "threads": 1,
+  "evaluation_batch_size": 128,
+  "benchmark_repeats_per_variant": 160,
+  "benchmark_warmup_per_variant": 30,
+  "benchmark_inputs": [
+    "left/b1f8326d_nohash_1.wav",
+    "go/4fd1443e_nohash_1.wav",
+    "yes/893705bb_nohash_4.wav",
+    "on/8c0e5970_nohash_1.wav",
+    "right/bb05582b_nohash_1.wav",
+    "right/b83c1acf_nohash_1.wav",
+    "off/a6f2fd71_nohash_3.wav",
+    "down/a7216980_nohash_0.wav",
+    "up/fdb5155e_nohash_3.wav",
+    "off/50033893_nohash_0.wav",
+    "on/4c6167ca_nohash_1.wav",
+    "no/1b4c9b89_nohash_2.wav",
+    "left/cd85758f_nohash_1.wav",
+    "right/e41a903b_nohash_3.wav",
+    "left/37dca74f_nohash_1.wav",
+    "right/ffa76c4a_nohash_0.wav",
+    "no/af7a8296_nohash_0.wav",
+    "left/44260689_nohash_0.wav",
+    "down/8fe67225_nohash_2.wav",
+    "no/189cbabe_nohash_0.wav",
+    "up/ca4d5368_nohash_3.wav",
+    "go/cfbedff9_nohash_3.wav",
+    "stop/3659fc1c_nohash_0.wav",
+    "up/aa48c94a_nohash_0.wav",
+    "up/5170b77f_nohash_0.wav",
+    "right/9a7c1f83_nohash_3.wav",
+    "off/84d1e469_nohash_1.wav",
+    "on/b2e2773a_nohash_0.wav",
+    "no/a4e8a997_nohash_0.wav",
+    "up/1acc97de_nohash_1.wav",
+    "yes/d1bf406b_nohash_1.wav",
+    "off/db24628d_nohash_2.wav"
+  ],
+  "latency_unit": "milliseconds per batch",
+  "results": [
+    {
+      "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_09.pt",
+      "checkpoint_sha256": "f4e03e94172e08256c0d8779d92b35587d4191f146550ad96abf107651331cf3",
+      "parameters": 3238,
+      "states": 5,
+      "frames_per_state": {
+        "original": 101,
+        "optimized": 97
+      },
+      "classification": {
+        "original": {
+          "loss": 0.20505904059224822,
+          "accuracy": 95.23517382413088,
+          "macro_f1": 95.21639997338647,
+          "macro_recall": 95.22682578633655,
+          "false_alarm_rate": 6.617647058823529,
+          "samples": 4890
+        },
+        "optimized": {
+          "loss": 0.20505901562899412,
+          "accuracy": 95.23517382413088,
+          "macro_f1": 95.21639997338647,
+          "macro_recall": 95.22682578633655,
+          "false_alarm_rate": 6.617647058823529,
+          "samples": 4890
+        },
+        "changed_predictions": 0,
+        "max_logit_error": 9.5367431640625e-07
+      },
+      "latency_by_batch": {
+        "1": {
+          "ordered_path": {
+            "original": {
+              "p50_ms": 4.9389,
+              "p95_ms": 41.1559
+            },
+            "optimized": {
+              "p50_ms": 1.32625,
+              "p95_ms": 29.2712
+            },
+            "p50_reduction_percent": 73.14685456275689
+          },
+          "log_mel_to_logits": {
+            "original": {
+              "p50_ms": 16.5507,
+              "p95_ms": 108.4351
+            },
+            "optimized": {
+              "p50_ms": 15.9098,
+              "p95_ms": 72.2091
+            },
+            "p50_reduction_percent": 3.872343767937303
+          }
+        },
+        "32": {
+          "ordered_path": {
+            "original": {
+              "p50_ms": 24.17435,
+              "p95_ms": 57.1253
+            },
+            "optimized": {
+              "p50_ms": 20.02205,
+              "p95_ms": 37.9354
+            },
+            "p50_reduction_percent": 17.176470101574605
+          },
+          "log_mel_to_logits": {
+            "original": {
+              "p50_ms": 62.01945,
+              "p95_ms": 340.5886
+            },
+            "optimized": {
+              "p50_ms": 61.032849999999996,
+              "p95_ms": 359.3483
+            },
+            "p50_reduction_percent": 1.590791275962622
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_01.pt",
+      "checkpoint_sha256": "e61ab17baef230628839ea3b28d003bbaec2c67da895be10d670bd66511352db",
+      "parameters": 6694,
+      "states": 5,
+      "frames_per_state": {
+        "original": 101,
+        "optimized": 97
+      },
+      "classification": {
+        "original": {
+          "loss": 0.1563442737290708,
+          "accuracy": 96.31901840490798,
+          "macro_f1": 96.30058237154432,
+          "macro_recall": 96.30024491637714,
+          "false_alarm_rate": 6.25,
+          "samples": 4890
+        },
+        "optimized": {
+          "loss": 0.1563442737290708,
+          "accuracy": 96.31901840490798,
+          "macro_f1": 96.30058237154432,
+          "macro_recall": 96.30024491637714,
+          "false_alarm_rate": 6.25,
+          "samples": 4890
+        },
+        "changed_predictions": 0,
+        "max_logit_error": 9.5367431640625e-07
+      },
+      "latency_by_batch": {
+        "1": {
+          "ordered_path": {
+            "original": {
+              "p50_ms": 1.24615,
+              "p95_ms": 3.2812
+            },
+            "optimized": {
+              "p50_ms": 0.7867999999999999,
+              "p95_ms": 2.0962
+            },
+            "p50_reduction_percent": 36.86153352325162
+          },
+          "log_mel_to_logits": {
+            "original": {
+              "p50_ms": 7.38485,
+              "p95_ms": 12.8784
+            },
+            "optimized": {
+              "p50_ms": 7.1686,
+              "p95_ms": 12.2874
+            },
+            "p50_reduction_percent": 2.92829238237744
+          }
+        },
+        "32": {
+          "ordered_path": {
+            "original": {
+              "p50_ms": 32.91545,
+              "p95_ms": 96.7027
+            },
+            "optimized": {
+              "p50_ms": 30.91085,
+              "p95_ms": 79.2679
+            },
+            "p50_reduction_percent": 6.090149154880153
+          },
+          "log_mel_to_logits": {
+            "original": {
+              "p50_ms": 42.40795,
+              "p95_ms": 68.0604
+            },
+            "optimized": {
+              "p50_ms": 40.702200000000005,
+              "p95_ms": 62.219
+            },
+            "p50_reduction_percent": 4.022241112810199
+          }
+        }
+      }
+    }
+  ]
+}

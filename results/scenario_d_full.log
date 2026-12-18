@@ -1,0 +1,13 @@
+================================================================================================================
+SCENARIO D — WHITE-NOISE ROBUSTNESS
+================================================================================================================
+Dataset: GSC v2 official testing split | samples=4,890 | checkpoint=D16_09.pt | params=3,238 | data_seed=59185 | FP32
+  Condition       Accuracy   Delta Acc   Macro-F1  Macro-recall  False alarm  Prediction changes  Confidence  ms/audio
+  ----------------------------------------------------------------------------------------------------------------
+  clean             95.24%      +0.00      95.22%         95.23%        6.62%               0.00%       0.884     4.174
+  white noise 20 dB    91.82%      -3.42      91.82%         91.80%        7.97%              6.77%       0.850     6.609
+  white noise 10 dB    75.24%     -20.00      75.52%         75.18%        8.58%             24.21%       0.702     3.894
+  white noise 0 dB    48.02%     -47.22      44.46%         47.86%       17.16%             51.98%       0.514     3.726
+
+False alarm rate uses the repository convention: unknown/silence targets predicted as a keyword (class id >= 2).
+This is a group robustness experiment and is not reported as an original paper result.

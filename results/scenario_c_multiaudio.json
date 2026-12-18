@@ -1,0 +1,72 @@
+{
+  "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_01.pt",
+  "dataset": "gsc_v2",
+  "split": "validation",
+  "samples": 30,
+  "per_class": 3,
+  "shift_frames": [
+    -20,
+    -10,
+    10,
+    20
+  ],
+  "results": [
+    {
+      "condition": "original",
+      "samples": 30,
+      "accuracy": 86.66666666666667,
+      "mean_confidence": 0.8775851239760717,
+      "prediction_changes_vs_original": null,
+      "mean_peak_displacement_frames": 0.0,
+      "prototype_order_retention_percent": null
+    },
+    {
+      "condition": "shift -20 frames",
+      "samples": 30,
+      "accuracy": 76.66666666666667,
+      "mean_confidence": 0.7131709376970927,
+      "prediction_changes_vs_original": 13.333333333333334,
+      "mean_peak_displacement_frames": 23.879999828338622,
+      "prototype_order_retention_percent": 46.666666666666664
+    },
+    {
+      "condition": "shift -10 frames",
+      "samples": 30,
+      "accuracy": 83.33333333333333,
+      "mean_confidence": 0.7768392493327458,
+      "prediction_changes_vs_original": 6.666666666666667,
+      "mean_peak_displacement_frames": 15.999999936421712,
+      "prototype_order_retention_percent": 50.0
+    },
+    {
+      "condition": "shift +10 frames",
+      "samples": 30,
+      "accuracy": 86.66666666666667,
+      "mean_confidence": 0.8521676341692607,
+      "prediction_changes_vs_original": 0.0,
+      "mean_peak_displacement_frames": 12.460000038146973,
+      "prototype_order_retention_percent": 80.0
+    },
+    {
+      "condition": "shift +20 frames",
+      "samples": 30,
+      "accuracy": 83.33333333333333,
+      "mean_confidence": 0.8413268645604451,
+      "prediction_changes_vs_original": 3.3333333333333335,
+      "mean_peak_displacement_frames": 21.68000005086263,
+      "prototype_order_retention_percent": 80.0
+    }
+  ],
+  "classes": [
+    "down",
+    "go",
+    "left",
+    "no",
+    "off",
+    "on",
+    "right",
+    "stop",
+    "up",
+    "yes"
+  ]
+}

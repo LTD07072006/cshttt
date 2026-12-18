@@ -1,0 +1,123 @@
+{
+  "lut_bits": 8,
+  "results": [
+    {
+      "model": "Circle-D4",
+      "checkpoint": "D4_01.pt",
+      "parameters": 982,
+      "paper_table1_fp32_acc": 86.94,
+      "fp32_test_acc": 87.873,
+      "lut_only_test_acc": 87.832,
+      "lut_only_max_logit_err": 0.01355,
+      "ptq_int8_test_acc": 87.526,
+      "ptq_delta_vs_fp32": -0.347,
+      "ptq_max_logit_err": 2.6128,
+      "qat_int8_test_acc": 87.526,
+      "qat_delta_vs_fp32": -0.347,
+      "qat_generations": [
+        {
+          "generation": 0,
+          "val_accuracy": 86.426,
+          "accepted": false
+        }
+      ],
+      "fp32_raw_weights_kb": 3.84,
+      "int8_on_device_stats": {
+        "int8_weight_bytes": 864,
+        "scale_bias_fp16_bytes": 286,
+        "lut_bytes": 404,
+        "total_on_device_bytes": 1554,
+        "total_on_device_kb": 1.52
+      },
+      "compression_ratio": 2.53,
+      "export_file": "checkpoints\\int8_export\\Circle_D4_INT8_LUT8.pt"
+    },
+    {
+      "model": "Circle-D8",
+      "checkpoint": "D8_01.pt",
+      "parameters": 1702,
+      "paper_table1_fp32_acc": 92.11,
+      "fp32_test_acc": 91.718,
+      "lut_only_test_acc": 91.738,
+      "lut_only_max_logit_err": 0.01491,
+      "ptq_int8_test_acc": 91.677,
+      "ptq_delta_vs_fp32": -0.041,
+      "ptq_max_logit_err": 2.2887,
+      "qat_int8_test_acc": 91.677,
+      "qat_delta_vs_fp32": -0.041,
+      "qat_generations": [
+        {
+          "generation": 0,
+          "val_accuracy": 90.918,
+          "accepted": false
+        }
+      ],
+      "fp32_raw_weights_kb": 6.65,
+      "int8_on_device_stats": {
+        "int8_weight_bytes": 1544,
+        "scale_bias_fp16_bytes": 414,
+        "lut_bytes": 404,
+        "total_on_device_bytes": 2362,
+        "total_on_device_kb": 2.31
+      },
+      "compression_ratio": 2.88,
+      "export_file": "checkpoints\\int8_export\\Circle_D8_INT8_LUT8.pt"
+    },
+    {
+      "model": "Circle-D16",
+      "checkpoint": "D16_09.pt",
+      "parameters": 3238,
+      "paper_table1_fp32_acc": 94.99,
+      "fp32_test_acc": 95.235,
+      "lut_only_test_acc": 95.235,
+      "lut_only_max_logit_err": 0.01449,
+      "ptq_int8_test_acc": 94.826,
+      "ptq_delta_vs_fp32": -0.409,
+      "ptq_max_logit_err": 1.5569,
+      "qat_int8_test_acc": 94.826,
+      "qat_delta_vs_fp32": -0.409,
+      "qat_generations": [
+        {
+          "generation": 0,
+          "val_accuracy": 93.652,
+          "accepted": false
+        }
+      ],
+      "fp32_raw_weights_kb": 12.65,
+      "int8_on_device_stats": {
+        "int8_weight_bytes": 3000,
+        "scale_bias_fp16_bytes": 670,
+        "lut_bytes": 404,
+        "total_on_device_bytes": 4074,
+        "total_on_device_kb": 3.98
+      },
+      "compression_ratio": 3.18,
+      "export_file": "checkpoints\\int8_export\\Circle_D16_INT8_LUT8.pt"
+    },
+    {
+      "model": "Circle-D32",
+      "checkpoint": "D32_01.pt",
+      "parameters": 6694,
+      "paper_table1_fp32_acc": 96.23,
+      "fp32_test_acc": 96.319,
+      "lut_only_test_acc": 96.299,
+      "lut_only_max_logit_err": 0.01372,
+      "ptq_int8_test_acc": 96.135,
+      "ptq_delta_vs_fp32": -0.184,
+      "ptq_max_logit_err": 1.6408,
+      "qat_int8_test_acc": null,
+      "qat_delta_vs_fp32": null,
+      "qat_generations": null,
+      "fp32_raw_weights_kb": 26.15,
+      "int8_on_device_stats": {
+        "int8_weight_bytes": 6296,
+        "scale_bias_fp16_bytes": 1182,
+        "lut_bytes": 404,
+        "total_on_device_bytes": 7882,
+        "total_on_device_kb": 7.7
+      },
+      "compression_ratio": 3.4,
+      "export_file": "checkpoints\\int8_export\\Circle_D32_INT8_LUT8.pt"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "dataset": "gsc_v2",
+  "data_seed": 59185,
+  "checkpoint_paths": [
+    "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_01.pt",
+    "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_02.pt",
+    "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_03.pt"
+  ],
+  "max_average_model_calls": 1.25,
+  "selection": "per-predicted-class gates via dynamic programming; validation accuracy maximized under a global extra-call budget",
+  "validation": {
+    "provenance": {
+      "samples": 4445,
+      "labels": [
+        "unknown",
+        "silence",
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go"
+      ],
+      "records_sha256": "02e3b10bd29738a385811b81574481e15b3aa3067489309b9c6067da337e5cfc",
+      "order_sha256": "bca3994404ff809d1d89e2dfa46177234d370ed38526546fad61a1f3495bc3e9",
+      "split_sha256": {
+        "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+        "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+      }
+    },
+    "summary": {
+      "correct": 4304,
+      "accuracy": 96.82789651293588,
+      "extra_calls": 593,
+      "average_model_calls": 1.133408323959505,
+      "max_extra_calls": 1111,
+      "routed": 477,
+      "routed_percent": 10.731158605174354
+    },
+    "policy_by_class": [
+      {
+        "auxiliary_indices": [
+          1
+        ],
+        "threshold": 0.6917322278022766,
+        "routed": 105,
+        "extra_calls": 105,
+        "correct": 331,
+        "class_samples": 351,
+        "predicted_class": 0,
+        "validation_routed_percent": 29.914529914529915
+      },
+      {
+        "auxiliary_indices": [
+          1
+        ],
+        "threshold": 0.0,
+        "routed": 0,
+        "extra_calls": 0,
+        "correct": 371,
+        "class_samples": 373,
+        "predicted_class": 1,
+        "validation_routed_percent": 0.0
+      },
+      {
+        "auxiliary_indices": [
+          1,
+          2
+        ],
+        "threshold": 0.8237666487693787,
+        "routed": 41,
+        "extra_calls": 82,
+        "correct": 399,
+        "class_samples": 410,
+        "predicted_class": 2,
+        "validation_routed_percent": 10.0
+      },
+      {
+        "auxiliary_indices": [
+          1
+        ],
+        "threshold": 0.5875670313835144,
+        "routed": 41,
+        "extra_calls": 41,
+        "correct": 394,
+        "class_samples": 413,
+        "predicted_class": 3,
+        "validation_routed_percent": 9.927360774818402
+      },
+      {
+        "auxiliary_indices": [
+          1,
+          2
+        ],
+        "threshold": 0.8122518658638,
+        "routed": 75,
+        "extra_calls": 150,
+        "correct": 351,
+        "class_samples": 377,
+        "predicted_class": 4,
+        "validation_routed_percent": 19.893899204244033
+      },
+      {
+        "auxiliary_indices": [
+          2
+        ],
+        "threshold": 0.594185471534729,
+        "routed": 36,
+        "extra_calls": 36,
+        "correct": 357,
+        "class_samples": 367,
+        "predicted_class": 5,
+        "validation_routed_percent": 9.809264305177111
+      },
+      {
+        "auxiliary_indices": [
+          1
+        ],
+        "threshold": 0.5925821661949158,
+        "routed": 35,
+        "extra_calls": 35,
+        "correct": 346,
+        "class_samples": 351,
+        "predicted_class": 6,
+        "validation_routed_percent": 9.971509971509972
+      },
+      {
+        "auxiliary_indices": [
+          2
+        ],
+        "threshold": 0.7512126564979553,
+        "routed": 36,
+        "extra_calls": 36,
+        "correct": 360,
+        "class_samples": 368,
+        "predicted_class": 7,
+        "validation_routed_percent": 9.782608695652174
+      },
+      {
+        "auxiliary_indices": [
+          2
+        ],
+        "threshold": 0.782176673412323,
+        "routed": 34,
+        "extra_calls": 34,
+        "correct": 343,
+        "class_samples": 349,
+        "predicted_class": 8,
+        "validation_routed_percent": 9.742120343839542
+      },
+      {
+        "auxiliary_indices": [
+          2
+        ],
+        "threshold": 0.8182920217514038,
+        "routed": 74,
+        "extra_calls": 74,
+        "correct": 353,
+        "class_samples": 371,
+        "predicted_class": 9,
+        "validation_routed_percent": 19.946091644204852
+      },
+      {
+        "auxiliary_indices": [
+          1
+        ],
+        "threshold": 0.0,
+        "routed": 0,
+        "extra_calls": 0,
+        "correct": 341,
+        "class_samples": 345,
+        "predicted_class": 10,
+        "validation_routed_percent": 0.0
+      },
+      {
+        "auxiliary_indices": [
+          1
+        ],
+        "threshold": 0.0,
+        "routed": 0,
+        "extra_calls": 0,
+        "correct": 358,
+        "class_samples": 370,
+        "predicted_class": 11,
+        "validation_routed_percent": 0.0
+      }
+    ]
+  },
+  "test": {
+    "provenance": {
+      "samples": 4890,
+      "labels": [
+        "unknown",
+        "silence",
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go"
+      ],
+      "records_sha256": "bb6e95d8408cc524dcecdc24ceaa5d009d9a021a3effa33da3ed283b8c48bd11",
+      "order_sha256": "bba75f81c241d80b9683a013aaf5d6097f96e07a30d80bffe68974e6cdd2a6a1",
+      "split_sha256": {
+        "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+        "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+      }
+    },
+    "baseline": {
+      "accuracy": 96.31901840490798,
+      "macro_f1": 96.30058237154432,
+      "macro_recall": 96.30024491637714,
+      "false_alarm_rate": 6.25,
+      "samples": 4890
+    },
+    "cascade": {
+      "accuracy": 96.83026584867076,
+      "macro_f1": 96.81470123651538,
+      "macro_recall": 96.81818870174061,
+      "false_alarm_rate": 5.0245098039215685,
+      "samples": 4890,
+      "routed": 543,
+      "routed_percent": 11.104294478527608,
+      "average_model_calls": 1.1368098159509201
+    },
+    "corrected": 52,
+    "regressed": 27
+  }
+}

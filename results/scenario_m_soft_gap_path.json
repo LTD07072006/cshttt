@@ -1,0 +1,177 @@
+{
+  "dataset": "gsc_v2",
+  "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_01.pt",
+  "parameters": 6694,
+  "data_seed": 59185,
+  "selection": "highest clean-validation accuracy; ties prefer weaker and smaller gap prior",
+  "algorithm": {
+    "description": "soft prior discouraging short gaps between adjacent ordered prototype states; no learned parameters are added",
+    "preferred_gap_candidates_frames": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "penalty_candidates": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "normalization": "subtract log partition of the same gap prior with zero emissions"
+  },
+  "validation": {
+    "provenance": {
+      "samples": 4445,
+      "labels": [
+        "unknown",
+        "silence",
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go"
+      ],
+      "records_sha256": "02e3b10bd29738a385811b81574481e15b3aa3067489309b9c6067da337e5cfc",
+      "order_sha256": "bca3994404ff809d1d89e2dfa46177234d370ed38526546fad61a1f3495bc3e9",
+      "split_sha256": {
+        "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+        "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+      }
+    },
+    "baseline_accuracy": 95.6580400466919,
+    "candidates": [
+      {
+        "preferred_gap": 1,
+        "penalty": 0.0,
+        "accuracy": 95.6580400466919,
+        "kind": "original ordered path",
+        "zero_penalty_max_score_error": 7.152557373046875e-07
+      },
+      {
+        "preferred_gap": 2,
+        "penalty": 0.25,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 2,
+        "penalty": 0.5,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 2,
+        "penalty": 1.0,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 2,
+        "penalty": 2.0,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 3,
+        "penalty": 0.25,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 3,
+        "penalty": 0.5,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 3,
+        "penalty": 1.0,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 3,
+        "penalty": 2.0,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 4,
+        "penalty": 0.25,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 4,
+        "penalty": 0.5,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 4,
+        "penalty": 1.0,
+        "accuracy": 95.6580400466919,
+        "kind": "soft minimum-gap prior"
+      },
+      {
+        "preferred_gap": 4,
+        "penalty": 2.0,
+        "accuracy": 95.72553634643555,
+        "kind": "soft minimum-gap prior"
+      }
+    ],
+    "selected": {
+      "preferred_gap": 4,
+      "penalty": 2.0,
+      "accuracy": 95.72553634643555,
+      "kind": "soft minimum-gap prior"
+    }
+  },
+  "test": {
+    "provenance": {
+      "samples": 4890,
+      "labels": [
+        "unknown",
+        "silence",
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go"
+      ],
+      "records_sha256": "bb6e95d8408cc524dcecdc24ceaa5d009d9a021a3effa33da3ed283b8c48bd11",
+      "order_sha256": "bba75f81c241d80b9683a013aaf5d6097f96e07a30d80bffe68974e6cdd2a6a1",
+      "split_sha256": {
+        "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+        "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+      }
+    },
+    "baseline": {
+      "accuracy": 96.31901840490798,
+      "macro_f1": 96.30058237154432,
+      "macro_recall": 96.30024491637714,
+      "false_alarm_rate": 6.25,
+      "samples": 4890
+    },
+    "selected_variant": {
+      "accuracy": 96.33946830265849,
+      "macro_f1": 96.32298004576913,
+      "macro_recall": 96.32101934744887,
+      "false_alarm_rate": 6.127450980392157,
+      "samples": 4890
+    },
+    "delta_accuracy_pp": 0.02044989775050965
+  }
+}

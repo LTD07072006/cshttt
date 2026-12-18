@@ -1,0 +1,35 @@
+================================================================================================================
+SCENARIO C — SINGLE-AUDIO TEMPORAL ROBUSTNESS
+================================================================================================================
+Source: D:\cshttt\DATA\speech_commands_v0.02\yes\a9f38bae_nohash_1.wav | checkpoint=D32_01.pt | params=6,694 | device=cpu | FP32
+The selected utterance is used for a qualitative response-curve check, as in the paper's Figure 4.
+
+original
+  prediction=yes | confidence=0.9873 | response class=yes | correct=True | frames=101
+  peak response positions (prototype 1..5): [47, 48, 51, 66, 65]
+  prototype order by peak position: [1, 2, 3, 5, 4]
+
+shift -20 frames
+  prediction=yes | confidence=0.9071 | response class=yes | correct=True | frames=101
+  peak response positions (prototype 1..5): [27, 28, 31, 46, 87]
+  prototype order by peak position: [1, 2, 3, 4, 5]
+
+shift +20 frames
+  prediction=yes | confidence=0.9808 | response class=yes | correct=True | frames=101
+  peak response positions (prototype 1..5): [67, 68, 71, 86, 85]
+  prototype order by peak position: [1, 2, 3, 5, 4]
+
+compress to 80%
+  prediction=yes | confidence=0.7421 | response class=yes | correct=True | frames=101
+  peak response positions (prototype 1..5): [48, 48, 51, 63, 62]
+  prototype order by peak position: [1, 2, 3, 5, 4]
+
+Relative circular-feature changes from original
+  Condition                 Circular descriptor relative L2
+  --------------------------------------------------------------
+  original                      0.00000 | prediction_same=True | order_same=True
+  shift -20 frames              1.44276 | prediction_same=True | order_same=False
+  shift +20 frames              1.51218 | prediction_same=True | order_same=True
+  compress to 80%               0.48504 | prediction_same=True | order_same=True
+
+Interpretation: peak positions and order are descriptive for this one utterance; no population-level statistical claim is made.

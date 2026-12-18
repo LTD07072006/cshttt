@@ -1,0 +1,17 @@
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.wav
+*.o
+*.exe
+weights_int8.h
+weights/
+checkpoints/
+baselines/
+circlematch/
+DATA/
+.venv/
+__pycache__/
+*.pyc

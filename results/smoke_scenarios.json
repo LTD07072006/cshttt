@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "script": "run_experiment_scenarios.py",
+    "scenarios": [
+      "E"
+    ],
+    "dataset": "GSC v2",
+    "split": "official testing",
+    "data_seed": 59185,
+    "precision": "FP32",
+    "device": "cpu",
+    "threads": 1,
+    "batch_size": 256,
+    "workers": 0,
+    "data_root": "D:\\cshttt\\DATA\\speech_commands_v0.02",
+    "weights_root": "D:\\cshttt\\CircleMatch\\weights"
+  },
+  "E_deployment": {
+    "device": "cpu",
+    "precision": "FP32",
+    "audio_source": "first official GSC v2 testing example",
+    "one_second_input_samples": 16000,
+    "models": [
+      {
+        "model": "D4",
+        "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D4_01.pt",
+        "parameters": 982,
+        "checkpoint_size_mb": 0.023346900939941406,
+        "frontend_ms": 3.10120009817183,
+        "encoder_ms": 16.16430003196001,
+        "circular_head_ms": 48.83990017697215,
+        "model_only_ms": 38.93899987451732,
+        "io_ms": 19.699000054970384,
+        "full_pipeline_ms": 132.04920012503862,
+        "throughput_audio_per_second": 7.572934929201318,
+        "latency_one_second_audio_ms": 132.04920012503862,
+        "python_peak_mb_full": 0.0652322769165039,
+        "rss_delta_mb_full": null,
+        "audio_source": "first official GSC v2 testing example",
+        "stage_sum_ms": 87.80440036207438,
+        "timing_repeats": 1
+      },
+      {
+        "model": "D8",
+        "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D8_01.pt",
+        "parameters": 1702,
+        "checkpoint_size_mb": 0.026093482971191406,
+        "frontend_ms": 13.875800184905529,
+        "encoder_ms": 50.989799899980426,
+        "circular_head_ms": 21.480199880898,
+        "model_only_ms": 48.47660008817911,
+        "io_ms": 15.13490010984242,
+        "full_pipeline_ms": 101.82279977016151,
+        "throughput_audio_per_second": 9.820983141862529,
+        "latency_one_second_audio_ms": 101.82279977016151,
+        "python_peak_mb_full": 0.0648641586303711,
+        "rss_delta_mb_full": null,
+        "audio_source": "first official GSC v2 testing example",
+        "stage_sum_ms": 101.48070007562637,
+        "timing_repeats": 1
+      },
+      {
+        "model": "D16",
+        "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_09.pt",
+        "parameters": 3238,
+        "checkpoint_size_mb": 0.03238964080810547,
+        "frontend_ms": 12.947499984875321,
+        "encoder_ms": 35.07829993031919,
+        "circular_head_ms": 21.539099980145693,
+        "model_only_ms": 51.177999936044216,
+        "io_ms": 23.63790012896061,
+        "full_pipeline_ms": 59.78540005162358,
+        "throughput_audio_per_second": 16.7264917377239,
+        "latency_one_second_audio_ms": 59.78540005162358,
+        "python_peak_mb_full": 0.06474113464355469,
+        "rss_delta_mb_full": null,
+        "audio_source": "first official GSC v2 testing example",
+        "stage_sum_ms": 93.20280002430081,
+        "timing_repeats": 1
+      },
+      {
+        "model": "D32",
+        "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_01.pt",
+        "parameters": 6694,
+        "checkpoint_size_mb": 0.04679393768310547,
+        "frontend_ms": 9.038700023666024,
+        "encoder_ms": 39.09240011125803,
+        "circular_head_ms": 21.00139996036887,
+        "model_only_ms": 79.96760006062686,
+        "io_ms": 7.646400015801191,
+        "full_pipeline_ms": 90.52670001983643,
+        "throughput_audio_per_second": 11.046464742234917,
+        "latency_one_second_audio_ms": 90.52670001983643,
+        "python_peak_mb_full": 0.0648965835571289,
+        "rss_delta_mb_full": null,
+        "audio_source": "first official GSC v2 testing example",
+        "stage_sum_ms": 76.77890011109412,
+        "timing_repeats": 1
+      }
+    ],
+    "memory_note": "python_peak_mb_full uses tracemalloc; rss_delta_mb_full is reported when psutil is available"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "dataset": "gsc_v2",
+  "data_seed": 59185,
+  "device": "cpu",
+  "torch": "2.8.0+cpu",
+  "threads": 2,
+  "batch_size": 128,
+  "checkpoints": [
+    {
+      "path": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_01.pt",
+      "parameters": 6694
+    },
+    {
+      "path": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_02.pt",
+      "parameters": 6694
+    },
+    {
+      "path": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_03.pt",
+      "parameters": 6694
+    }
+  ],
+  "validation": {
+    "data": {
+      "samples": 4445,
+      "labels": [
+        "unknown",
+        "silence",
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go"
+      ],
+      "records_sha256": "02e3b10bd29738a385811b81574481e15b3aa3067489309b9c6067da337e5cfc",
+      "order_sha256": "bca3994404ff809d1d89e2dfa46177234d370ed38526546fad61a1f3495bc3e9",
+      "split_sha256": {
+        "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+        "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+      }
+    },
+    "candidates": [
+      {
+        "budget": 0.0,
+        "threshold": 0.0,
+        "routed": 0,
+        "correct": 4252
+      },
+      {
+        "budget": 0.05,
+        "threshold": 0.310890793800354,
+        "routed": 222,
+        "correct": 4276
+      },
+      {
+        "budget": 0.1,
+        "threshold": 0.6214874982833862,
+        "routed": 444,
+        "correct": 4290
+      },
+      {
+        "budget": 0.15,
+        "threshold": 0.7999528050422668,
+        "routed": 666,
+        "correct": 4294
+      },
+      {
+        "budget": 0.2,
+        "threshold": 0.8788779973983765,
+        "routed": 889,
+        "correct": 4294
+      },
+      {
+        "budget": 0.25,
+        "threshold": 0.9179937243461609,
+        "routed": 1111,
+        "correct": 4294
+      },
+      {
+        "budget": 0.3,
+        "threshold": 0.9250974059104919,
+        "routed": 1183,
+        "correct": 4294
+      }
+    ],
+    "selected": {
+      "budget": 0.15,
+      "threshold": 0.7999528050422668,
+      "routed": 666,
+      "correct": 4294
+    }
+  },
+  "test": {
+    "data": {
+      "samples": 4890,
+      "labels": [
+        "unknown",
+        "silence",
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go"
+      ],
+      "records_sha256": "bb6e95d8408cc524dcecdc24ceaa5d009d9a021a3effa33da3ed283b8c48bd11",
+      "order_sha256": "bba75f81c241d80b9683a013aaf5d6097f96e07a30d80bffe68974e6cdd2a6a1",
+      "split_sha256": {
+        "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+        "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+      }
+    },
+    "baseline": {
+      "accuracy": 96.31901840490798,
+      "macro_f1": 96.30058237154432,
+      "macro_recall": 96.30024491637714,
+      "false_alarm_rate": 6.25,
+      "samples": 4890
+    },
+    "cascade": {
+      "accuracy": 97.15746421267893,
+      "macro_f1": 97.14372892075515,
+      "macro_recall": 97.14664801318342,
+      "false_alarm_rate": 4.28921568627451,
+      "samples": 4890
+    },
+    "routed": 769,
+    "routed_percent": 15.725971758365631,
+    "average_model_calls": 1.3145194351673126,
+    "corrected": 74,
+    "regressed": 33
+  }
+}

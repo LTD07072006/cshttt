@@ -1,0 +1,798 @@
+"""Kịch bản R: đo suy luận streaming CircleMatch trên CPU.
+
+Chạy liên tục từ micro, phát lại tệp WAV/FLAC có nhãn, hoặc ghép luồng lặp lại được từ các mẫu test GSC v2. Mỗi bộ máy đưa ra một quyết định theo từng bước dựa trên cửa sổ một giây gần nhất. Các chế độ cached tính lại những frame bị ảnh hưởng bởi reflection và padding của convolution. Cached-optimized dùng thêm quy hoạch động đường đi giới hạn dải đã đánh giá trong Kịch bản H."""
+
+from __future__ import annotations
+
+import argparse
+import ctypes
+import json
+import math
+import platform
+import queue
+import random
+import statistics
+import sys
+import time
+from dataclasses import dataclass, field
+from functools import partial
+from itertools import permutations
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+from torchaudio.functional import spectrogram
+
+from circlematch.datasets import GSC12_LABELS
+from circlematch.models import CircleMatch
+from circlematch.preprocessing import MelFrontend, load_audio
+from circlematch.weights import load_model
+from scenario_common import (
+    DEFAULT_DATA_ROOT,
+    DEFAULT_WEIGHTS_ROOT,
+    ScenarioError,
+    configure_terminal,
+    resolve_checkpoint,
+    resolve_data_root,
+)
+from scenario_h_ordered_path import ordered_path_banded
+
+SAMPLE_RATE = WINDOW_SAMPLES = 16_000
+BACKGROUND_LABELS = {"silence", "unknown"}
+COMPARISON_MODES = {
+    "compare": ("baseline", "cached"),
+    "compare-all": ("baseline", "cached", "cached_opt"),
+}
+
+
+class AudioWindows:
+    """Keep one second of PCM with contiguous views even when the ring wraps."""
+
+    def __init__(self, hop_samples: int):
+        self.hop = hop_samples
+        self.buffer = torch.empty(1, 1, 2 * WINDOW_SAMPLES)
+        self.end = 0
+        self.next_end = WINDOW_SAMPLES
+
+    def push(self, chunk: torch.Tensor):
+        # Consume each yielded view before asking the ring for another window.
+        offset = 0
+        while offset < chunk.numel():
+            index = self.end % WINDOW_SAMPLES
+            count = min(chunk.numel() - offset, WINDOW_SAMPLES - index, self.next_end - self.end)
+            values = chunk[..., offset:offset + count]
+            self.buffer[..., index:index + count] = values
+            self.buffer[..., WINDOW_SAMPLES + index:WINDOW_SAMPLES + index + count] = values
+            offset += count
+            self.end += count
+            if self.end == self.next_end:
+                start = self.end % WINDOW_SAMPLES
+                yield self.end, self.buffer[..., start:start + WINDOW_SAMPLES]
+                self.next_end += self.hop
+
+
+class Baseline:
+    def __init__(self, model: CircleMatch, frontend: MelFrontend):
+        self.model = model
+        self.frontend = frontend
+
+    def encode(self, mel):
+        return self.model.encode(mel)
+
+    def classify(self, features):
+        return self.model.circular_head(features)
+
+
+class RollingCircular:
+    """Update weighted sums in an absolute phase reference for a fixed window."""
+
+    def __init__(self, head, frames: int, shift: int, edge: int, banded_path: bool = False):
+        self.head = head
+        self.ordered_path = partial(ordered_path_banded, head) if banded_path else head.ordered_path_score
+        self.frames = frames
+        self.shift = shift
+        self.edge = edge
+        self.offset = 0
+        self.updates = 0
+        self.terms = None
+        self.totals = None
+        self.mass_bound = None
+
+        positions = torch.arange(frames, dtype=torch.float64)
+        harmonics = torch.arange(1, head.harmonics + 1, dtype=torch.float64)
+        angles = positions[:, None] * harmonics * (2 * math.pi / frames)
+        basis = torch.cat((angles.cos(), angles.sin()), dim=-1)
+        self.basis = basis.repeat(2, 1)
+
+    def contributions(self, emissions, basis):
+        evidence = emissions.double().unsqueeze(-1).exp()
+        temperature = self.head.location_temperature
+        weights = evidence if temperature == 1.0 else (emissions.double() / temperature).unsqueeze(-1).exp()
+        return torch.cat((evidence, weights, weights * basis), dim=-1)
+
+    def update(self, emissions):
+        if self.terms is None:
+            self.terms = self.contributions(emissions, self.basis[:self.frames])
+            self.totals = self.terms.sum(dim=-2)
+            self.mass_bound = self.totals[..., :2]
+        else:
+            edge, shift = self.edge, self.shift
+            self.offset = (self.offset + shift) % self.frames
+            basis = self.basis[self.offset:self.offset + self.frames]
+            # Frame phases stay fixed for retained samples. The new window's
+            # local moments differ by a common rotation, which cancels in the readout.
+            add_emissions = torch.cat((emissions[..., :edge], emissions[..., -edge - shift:]), dim=-1)
+            add_basis = torch.cat((basis[:edge], basis[-edge - shift:]), dim=0)
+            added = self.contributions(add_emissions, add_basis)
+            removed = self.terms[..., :edge + shift, :].sum(dim=-2) + self.terms[..., -edge:, :].sum(dim=-2)
+            retained = self.terms[..., edge + shift:-edge, :]
+            self.terms = torch.cat((added[..., :edge, :], retained, added[..., edge:, :]), dim=-2)
+            self.totals = self.totals - removed + added.sum(dim=-2)
+            self.updates += 1
+            # Rebase when a large removed term can cause cancellation, and
+            # periodically bound accumulated floating point error in long runs.
+            masses = self.totals[..., :2]
+            if self.updates % 128 == 0 or torch.any(masses < self.mass_bound * 1e-6):
+                self.totals = self.terms.sum(dim=-2)
+                self.mass_bound = self.totals[..., :2]
+            else:
+                self.mass_bound = torch.maximum(self.mass_bound, masses)
+
+        totals = self.totals
+        strength = (totals[..., 0].log() - math.log(self.frames)).to(emissions.dtype)
+        moments = (totals[..., 2:] / totals[..., 1:2]).to(emissions.dtype)
+        return strength, moments.chunk(2, dim=-1)
+
+    def classify(self, emissions):
+        head = self.head
+        strength, (real, imag) = self.update(emissions)
+        magnitude = (real.square() + imag.square() + 1e-8).sqrt().flatten(start_dim=2)
+        first_real, first_imag = real[..., 0], imag[..., 0]
+        cross_real = first_real[..., 1:] * first_real[..., :-1] + first_imag[..., 1:] * first_imag[..., :-1]
+        cross_imag = first_imag[..., 1:] * first_real[..., :-1] - first_real[..., 1:] * first_imag[..., :-1]
+        ordered = self.ordered_path(emissions)
+        features = torch.cat((strength, magnitude, cross_real, cross_imag, ordered.unsqueeze(-1)), dim=-1)
+        logits = head.phase_scorer(features).squeeze(-1)
+        if head.class_phase_residual is not None:
+            logits = logits + torch.einsum("bkf,kf->bk", features, head.class_phase_residual)
+        return logits + head.keyword_bias
+
+
+class Cached:
+    def __init__(self, model: CircleMatch, frontend: MelFrontend, hop_samples: int, *, banded_path: bool = False):
+        self.model = model
+        self.full_frontend = frontend
+        self.mel, self.to_db = frontend.layers
+        self.stft = self.mel.spectrogram
+        self.banded_path = banded_path
+        self.shift = hop_samples // self.stft.hop_length
+        self.frames = 1 + WINDOW_SAMPLES // self.stft.hop_length
+        self.half_fft = self.stft.n_fft // 2
+        self.mel_edge = math.ceil(self.half_fft / self.stft.hop_length)
+        self.compress_radius = model.frontend[0].padding[-1] + model.frontend_expansion[0].padding[-1]
+        self.lifting_radius = sum(block.predict.depthwise.padding[0] + block.update.depthwise.padding[0]
+                                  for block in model.blocks)
+        self.compress_edge = self.mel_edge + self.compress_radius
+        self.edge = self.compress_edge + self.lifting_radius
+        self.previous_mel = None
+        self.previous_compressed = None
+        self.previous_emissions = None
+        head = model.circular_head
+
+        if model.training or frontend.training:
+            raise ScenarioError("cached mode requires the model and frontend in eval mode")
+        if hop_samples <= 0 or hop_samples % self.stft.hop_length or 2 * self.edge + self.shift >= self.frames:
+            raise ScenarioError("cached hop must align with log-Mel frames and leave a reusable encoder interior")
+        if head.ablation not in {"full", "dense_bands"} or head.circular_feature_mode != "full" or head.pace_features:
+            raise ScenarioError("cached mode expects the paper's circular readout; use --mode baseline for this checkpoint")
+        if head.location_temperature < 0.2 or self.to_db.top_db is not None:
+            raise ScenarioError("checkpoint settings are outside the cached engine's numerical range")
+        self.circular = RollingCircular(head, self.frames, self.shift, self.edge, banded_path)
+
+        # Align both segments to the STFT hop grid. Frames computed at the
+        # join are discarded when assembling the window's log-Mel features.
+        fft, step = self.stft.n_fft, self.stft.hop_length
+        prefix = fft + (self.mel_edge - 1) * step
+        self.mel_prefix_samples = math.ceil(prefix / step) * step
+        self.mel_suffix_samples = fft + (self.mel_edge + self.shift - 1) * step
+
+    def edge_lengths(self, edge, radius):
+        return edge + radius, edge + self.shift + radius
+
+    def pack_edges(self, inputs, edge, radius):
+        # Keep a complete receptive field on both sides of the retained
+        # outputs. Any convolution outputs influenced by the join are discarded.
+        prefix, suffix = self.edge_lengths(edge, radius)
+        return torch.cat((inputs[..., :prefix], inputs[..., -suffix:]), dim=-1)
+
+    def reuse_interior(self, fresh, previous, edge):
+        return torch.cat((fresh[..., :edge], previous[..., edge + self.shift:-edge],
+                          fresh[..., -edge - self.shift:]), dim=-1)
+
+    def frontend(self, window):
+        if self.previous_mel is None:
+            mel = self.full_frontend(window)
+        else:
+            stft = self.stft
+            padded = F.pad(window, (self.half_fft, self.half_fft), mode=stft.pad_mode)
+            chunks = torch.cat((padded[..., :self.mel_prefix_samples], padded[..., -self.mel_suffix_samples:]), dim=-1)
+            power = spectrogram(chunks, 0, stft.window, stft.n_fft, stft.hop_length,
+                                stft.win_length, stft.power, stft.normalized, center=False)
+            fresh = self.to_db(self.mel.mel_scale(power))
+            mel = self.reuse_interior(fresh, self.previous_mel, self.mel_edge)
+        self.previous_mel = mel
+        return mel
+
+    def encode(self, mel):
+        model = self.model
+        head = model.circular_head
+        if self.previous_emissions is None:
+            compressed = model.compress(mel)
+            emissions = head.state_emissions(model._run_blocks(compressed, model.blocks))
+        else:
+            chunks = self.pack_edges(mel, self.compress_edge, self.compress_radius)
+            fresh = model.compress(chunks)
+            compressed = self.reuse_interior(fresh, self.previous_compressed, self.compress_edge)
+            chunks = self.pack_edges(compressed, self.edge, self.lifting_radius)
+            fresh = head.state_emissions(model._run_blocks(chunks, model.blocks))
+            emissions = self.reuse_interior(fresh, self.previous_emissions, self.edge)
+        self.previous_compressed = compressed
+        self.previous_emissions = emissions
+        return emissions
+
+    def classify(self, emissions):
+        return self.circular.classify(emissions)
+
+
+def estimate_dense_work(model, frontend, engines, hop):
+    """Count dense dot products per steady-state window using model dimensions."""
+    def convolution_weights(module):
+        return sum(layer.weight.numel() for layer in module.modules()
+                   if isinstance(layer, (torch.nn.Conv1d, torch.nn.Conv2d)))
+
+    mel = frontend.layers[0]
+    stft = mel.spectrogram
+    frames = 1 + WINDOW_SAMPLES // stft.hop_length
+    stem = model.frontend[0]
+    mel_bins = model.model_args["n_mels"]
+    output_bins = 1 + (mel_bins + 2 * stem.padding[0] - stem.dilation[0] * (stem.kernel_size[0] - 1) - 1) // stem.stride[0]
+    compression_macs = output_bins * (convolution_weights(model.frontend) + convolution_weights(model.frontend_expansion))
+    compression_macs += convolution_weights(model.band_projection) + convolution_weights(model.latent_projection)
+    lifting_macs = convolution_weights(model.blocks)
+    head = model.circular_head
+    matching_macs = head.state_prototypes.numel() + convolution_weights(head.state_projection)
+    readout_macs = head.phase_scorer.weight.numel() * head.num_classes
+    if head.class_phase_residual is not None:
+        readout_macs += head.class_phase_residual.numel()
+
+    estimates = {}
+    for name, engine in engines.items():
+        mel_frames = compression_frames = lifting_frames = path_frames = frames
+        if isinstance(engine, Cached):
+            samples = engine.mel_prefix_samples + engine.mel_suffix_samples
+            mel_frames = 1 + (samples - stft.n_fft) // stft.hop_length
+            compression_frames = sum(engine.edge_lengths(engine.compress_edge, engine.compress_radius))
+            lifting_frames = sum(engine.edge_lengths(engine.edge, engine.lifting_radius))
+            if engine.banded_path:
+                path_frames = frames - head.num_states + 1
+        macs = {
+            "mel_filterbank": mel_frames * mel.mel_scale.fb.numel(),
+            "compression_convolution": compression_frames * compression_macs,
+            "lifting_convolution": lifting_frames * lifting_macs,
+            "prototype_dot_products_and_projection": lifting_frames * matching_macs,
+            "class_readout": readout_macs,
+        }
+        total = sum(macs.values())
+        estimates[name] = {
+            "computed_frames": {
+                "stft_and_mel_filterbank": mel_frames,
+                "compression": compression_frames,
+                "lifting_and_prototype_matching": lifting_frames,
+            },
+            "dense_macs_by_stage_per_window": macs,
+            "dense_macs_per_window": total,
+            "dense_mmacs_per_audio_second": total * SAMPLE_RATE / hop / 1e6,
+            "ordered_path_state_frame_cells": head.num_classes * head.num_states * path_frames,
+        }
+    return {
+        "scope": "Phạm vi gồm bộ lọc dải, tích chập, tích vô hướng prototype và tầng đọc kết quả ở trạng thái ổn định. "
+                 "Không tính FFT, chuẩn hóa, hàm kích hoạt, cập nhật vòng, phép tính DP và thao tác bộ nhớ.",
+        "engines": estimates,
+    }
+
+
+@dataclass(frozen=True)
+class Reference:
+    start_s: float
+    end_s: float
+    label: str
+
+
+@dataclass(frozen=True)
+class Detection:
+    audio_s: float
+    ready_s: float
+    label: str
+    score: float
+
+
+class KeywordGate:
+    def __init__(self, labels, threshold: float, cooldown_s: float):
+        self.labels = labels
+        self.threshold = threshold
+        self.cooldown_s = cooldown_s
+        self.armed = [True] * len(labels)
+        self.last_detection = [-math.inf] * len(labels)
+
+    def detect(self, logits, audio_s: float):
+        scores = logits[0].softmax(dim=0).tolist()
+        for index, score in enumerate(scores):
+            if score < 0.8 * self.threshold:
+                self.armed[index] = True
+        index = max(range(len(scores)), key=scores.__getitem__)
+        label, score = self.labels[index], scores[index]
+        if label in BACKGROUND_LABELS or score < self.threshold or not self.armed[index]:
+            return None
+        if audio_s - self.last_detection[index] < self.cooldown_s:
+            return None
+        self.armed[index] = False
+        self.last_detection[index] = audio_s
+        return label, score
+
+
+def read_annotations(path: Path, labels, duration: float):
+    items = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(items, list):
+        raise ScenarioError("annotation JSON must be a list of {start_s, end_s, label} objects")
+    references = []
+    for item in items:
+        try:
+            entry = Reference(float(item["start_s"]), float(item["end_s"]), item["label"])
+        except (TypeError, KeyError, ValueError, OverflowError) as error:
+            raise ScenarioError(f"invalid annotation: {item!r}") from error
+        if not (0 <= entry.start_s < entry.end_s <= duration + 1e-9):
+            raise ScenarioError(f"annotation times are outside the audio: {item!r}")
+        if entry.label not in labels or entry.label in BACKGROUND_LABELS:
+            raise ScenarioError(f"unknown target label in annotations: {entry.label!r}")
+        references.append(entry)
+    return sorted(references, key=lambda entry: entry.start_s)
+
+
+def assemble_gsc_stream(root: Path, count: int, seed: int, snr_db: float):
+    rng = random.Random(seed)
+    dataset = resolve_data_root(root, "gsc_v2")
+    labels = GSC12_LABELS[2:]
+    by_label = {label: [] for label in labels}
+    negatives = []
+    for line in (dataset / "testing_list.txt").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            path = Path(line.strip())
+            by_label.get(path.parent.name, negatives).append(path)
+    rng.shuffle(negatives)
+    for paths in by_label.values():
+        rng.shuffle(paths)
+    if len(negatives) < count or min(map(len, by_label.values())) < math.ceil(count / len(labels)):
+        raise ScenarioError("GSC v2 testing split has too few clips for this request")
+    clips = []
+    for index in range(count):
+        rank, label_index = divmod(index, len(labels))
+        label = labels[label_index]
+        clips.append((label, by_label[label][rank]))
+    clips += [(None, path) for path in negatives[:count]]
+    clips += [(None, None)] * count
+    rng.shuffle(clips)
+
+    slot_samples = SAMPLE_RATE * 5 // 2
+    backgrounds = [load_audio(path) for path in sorted((dataset / "_background_noise_").glob("*.wav"))]
+    backgrounds = [audio for audio in backgrounds if audio.shape[-1] >= slot_samples and audio.square().mean() > 0]
+    if not backgrounds:
+        raise ScenarioError("GSC v2 _background_noise_ must contain recordings of at least 2.5 s")
+    stream = torch.empty(1, slot_samples * len(clips))
+    references = []
+    for index, (label, path) in enumerate(clips):
+        slot_start = index * slot_samples
+        noise = rng.choice(backgrounds)
+        noise_start = rng.randrange(noise.shape[-1] - slot_samples + 1)
+        slot = stream[..., slot_start:slot_start + slot_samples]
+        slot.copy_(noise[..., noise_start:noise_start + slot_samples])
+        slot.mul_(0.008 / slot.square().mean().sqrt().clamp_min(1e-6))
+        if path is not None:
+            speech = load_audio(dataset / path)[..., :WINDOW_SAMPLES]
+            start = rng.randrange(SAMPLE_RATE // 2, SAMPLE_RATE + 1)
+            end = start + speech.shape[-1]
+            region = slot[..., start:end]
+            gain = (region.square().mean().sqrt() * 10 ** (snr_db / 20)
+                    / speech.square().mean().sqrt().clamp_min(1e-6))
+            region.add_(speech * gain)
+            if label is not None:
+                references.append(Reference((slot_start + start) / SAMPLE_RATE, (slot_start + end) / SAMPLE_RATE, label))
+    return stream.clamp_(-1, 1), references
+
+
+def latency_summary(milliseconds):
+    if not milliseconds:
+        return None
+    ordered = sorted(milliseconds)
+    return {"p50_ms": statistics.median(ordered), "p95_ms": ordered[math.ceil(0.95 * len(ordered)) - 1]}
+
+
+def detection_metrics(references, detections, audio_s: float, tolerance_s: float):
+    by_label = {}
+    for entry in references:
+        by_label.setdefault(entry.label, []).append(entry)
+    offsets = dict.fromkeys(by_label, 0)
+    delays = []
+    false_alarms = 0
+    for event in detections:
+        matches = by_label.get(event.label, [])
+        index = offsets.get(event.label, 0)
+        while index < len(matches) and event.audio_s > matches[index].end_s + tolerance_s:
+            index += 1
+        if index < len(matches) and matches[index].start_s <= event.audio_s:
+            delays.append((event.ready_s - matches[index].end_s) * 1000)
+            index += 1
+        else:
+            false_alarms += 1
+        if matches:
+            offsets[event.label] = index
+    return {
+        "reference_keywords": len(references),
+        "detected_keywords": len(delays),
+        "miss_rate": 1 - len(delays) / len(references) if references else None,
+        "false_alarms": false_alarms,
+        "false_alarms_per_audio_hour": false_alarms * 3600 / audio_s,
+        "reference_end_to_detection": latency_summary(delays),
+    }
+
+
+@dataclass
+class Timing:
+    windows: list = field(default_factory=list)
+    cpu_ns: int = 0
+    detections: list = field(default_factory=list)
+    ready_s: float = 0.0
+    late_windows: int = 0
+
+    def report(self, warmup, hop_s, stages):
+        wall = list(zip(*self.windows[warmup:]))
+        elapsed_audio = len(wall[0]) * hop_s
+        return {
+            "inference": latency_summary(wall[0]),
+            "first_window_ms": self.windows[0][0],
+            "stages": {name: latency_summary(values) for name, values in zip(stages, wall[1:])},
+            "compute_cpu_ms_per_audio_second": self.cpu_ns * 1e-6 / elapsed_audio,
+            "wall_real_time_factor": sum(wall[0]) * 1e-3 / elapsed_audio,
+            "windows_finishing_after_next_hop": self.late_windows,
+        }
+
+
+def run_benchmark(engines, waveform, references, labels, args, hop):
+    samples = waveform.shape[-1]
+    if samples < WINDOW_SAMPLES:
+        raise ScenarioError("benchmark audio must be at least one second long")
+    audio_s, hop_s = samples / SAMPLE_RATE, hop / SAMPLE_RATE
+    count = 1 + (samples - WINDOW_SAMPLES) // hop
+    warmup = min(args.warmup, count - 1)
+    gates = {name: KeywordGate(labels, args.threshold, args.cooldown_s) for name in engines}
+    timings = {name: Timing() for name in engines}
+    ring = AudioWindows(hop)
+    orders = tuple(permutations(engines))
+    index = 0
+    comparisons = {}
+    if "baseline" in engines:
+        comparisons = {
+            name: {"max_absolute_logit_error": 0.0, "different_top1_windows": 0}
+            for name in engines if name != "baseline"
+        }
+    print(f"Đang đo {count} cửa sổ với {len(engines)} bộ máy.", file=sys.stderr, flush=True)
+    for chunk in waveform.split(hop, dim=-1):
+        for end, window in ring.push(chunk):
+            audio_end = end / SAMPLE_RATE
+            predictions = {}
+            for name in orders[index % len(orders)]:
+                engine, timing = engines[name], timings[name]
+                cpu_start = time.process_time_ns()
+                start = time.perf_counter_ns()
+                mel = engine.frontend(window)
+                after_mel = time.perf_counter_ns()
+                encoded = engine.encode(mel)
+                after_encoder = time.perf_counter_ns()
+                logits = engine.classify(encoded)
+                available_s = max(audio_end, timing.ready_s)
+                event = gates[name].detect(logits, audio_end)
+                finish = time.perf_counter_ns()
+                cpu_elapsed = time.process_time_ns() - cpu_start
+                elapsed = (finish - start) * 1e-9
+                timing.ready_s = available_s + elapsed
+                timing.late_windows += timing.ready_s > audio_end + hop_s
+                if index >= warmup:
+                    timing.cpu_ns += cpu_elapsed
+                timing.windows.append(((finish - start) * 1e-6, (after_mel - start) * 1e-6,
+                                       (after_encoder - after_mel) * 1e-6, (finish - after_encoder) * 1e-6))
+                if event is not None:
+                    timing.detections.append(Detection(audio_end, timing.ready_s, *event))
+                predictions[name] = logits
+            if comparisons:
+                baseline = predictions["baseline"]
+                expected_label = baseline.argmax().item()
+                for name, comparison in comparisons.items():
+                    candidate = predictions[name]
+                    error = (baseline - candidate).abs().max().item()
+                    comparison["max_absolute_logit_error"] = max(
+                        comparison["max_absolute_logit_error"], error if math.isfinite(error) else math.inf,
+                    )
+                    comparison["different_top1_windows"] += expected_label != candidate.argmax().item()
+            index += 1
+
+    results = {}
+    for name, timing in timings.items():
+        stages = (
+            ("log_mel", "encoder", "prototype_matching_aggregation_and_gate") if name == "baseline"
+            else ("log_mel", "encoder_and_prototype_matching", "aggregation_and_gate")
+        )
+        result = timing.report(warmup, hop_s, stages)
+        result["detections"] = len(timing.detections)
+        if references is not None:
+            result["event_metrics"] = detection_metrics(references, timing.detections, audio_s, args.match_tolerance_s)
+        results[name] = result
+
+    report = {"audio_seconds": audio_s, "windows": count, "warmup_windows": warmup, "engines": results}
+    cached_engine = engines.get("cached") or engines.get("cached_opt")
+    if cached_engine is not None:
+        overlap = cached_engine.frames - cached_engine.shift
+        report["reused_frames_per_steady_window"] = {
+            "total_frames": cached_engine.frames,
+            "log_mel": overlap - 2 * cached_engine.mel_edge,
+            "compressed": overlap - 2 * cached_engine.compress_edge,
+            "prototype_responses": overlap - 2 * cached_engine.edge,
+        }
+    if comparisons:
+        base = results["baseline"]
+        base_cpu = base["compute_cpu_ms_per_audio_second"]
+        events = {name: [(event.audio_s, event.label) for event in timing.detections] for name, timing in timings.items()}
+        for name, comparison in comparisons.items():
+            candidate = results[name]
+            candidate_cpu = candidate["compute_cpu_ms_per_audio_second"]
+            error = comparison["max_absolute_logit_error"]
+            comparison.update({
+                "max_absolute_logit_error": error if math.isfinite(error) else None,
+                "logits_within_5e-4": error <= 5e-4,
+                "same_detection_labels_and_audio_times": events["baseline"] == events[name],
+                "median_speedup": base["inference"]["p50_ms"] / candidate["inference"]["p50_ms"],
+                "cpu_reduction_percent": 100 * (1 - candidate_cpu / base_cpu) if base_cpu else None,
+            })
+        report["comparison"] = next(iter(comparisons.values()))
+        report["comparisons_vs_baseline"] = comparisons
+    return report
+
+
+def probe_ordered_path(model, frontend, waveform, hop):
+    head = model.circular_head
+    windows = waveform.unsqueeze(0).unfold(-1, WINDOW_SAMPLES, hop)
+    indices = torch.linspace(0, windows.shape[-2] - 1, steps=min(100, windows.shape[-2])).long()
+    scorers = (head.ordered_path_score, partial(ordered_path_banded, head))
+    samples = ([], [])
+    for position, index in enumerate(indices.tolist()):
+        emissions = head.state_emissions(model.encode(frontend(windows[..., index, :])))
+        order = (0, 1) if position % 2 == 0 else (1, 0)
+        for scorer in order:
+            start = time.perf_counter_ns()
+            scorers[scorer](emissions)
+            samples[scorer].append((time.perf_counter_ns() - start) * 1e-6)
+    original, banded = map(latency_summary, samples)
+    return {"original_dp": original, "banded_dp": banded, "median_speedup": original["p50_ms"] / banded["p50_ms"]}
+
+
+def peak_process_rss_mib():
+    if sys.platform == "win32":
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("size", wintypes.DWORD), ("page_faults", wintypes.DWORD),
+                        ("peak_working_set", ctypes.c_size_t), ("working_set", ctypes.c_size_t),
+                        ("peak_paged_pool", ctypes.c_size_t), ("paged_pool", ctypes.c_size_t),
+                        ("peak_non_paged_pool", ctypes.c_size_t), ("non_paged_pool", ctypes.c_size_t),
+                        ("pagefile", ctypes.c_size_t), ("peak_pagefile", ctypes.c_size_t)]
+
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.GetCurrentProcess.restype = wintypes.HANDLE
+        meminfo = kernel.K32GetProcessMemoryInfo
+        meminfo.argtypes = (wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD)
+        meminfo.restype = wintypes.BOOL
+        counters = Counters()
+        counters.size = ctypes.sizeof(counters)
+        if meminfo(kernel.GetCurrentProcess(), ctypes.byref(counters), counters.size):
+            return counters.peak_working_set / 2**20
+        return None
+
+    if sys.platform in {"linux", "darwin"}:
+        import resource
+
+        unit = 2**20 if sys.platform == "darwin" else 2**10
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / unit
+    return None
+
+
+def run_microphone(engine, labels, args, hop):
+    try:
+        import sounddevice as sd
+    except ImportError as error:
+        raise ScenarioError("microphone mode requires sounddevice from requirements.txt") from error
+
+    chunks = queue.Queue(maxsize=32)
+    failures = []
+
+    def callback(samples, frames, capture, status):
+        if status:
+            failures.append(str(status))
+            raise sd.CallbackAbort
+        try:
+            capture_end = capture.inputBufferAdcTime + frames / SAMPLE_RATE if capture.inputBufferAdcTime > 0 else None
+            chunks.put_nowait((torch.from_numpy(samples[:, 0].copy()), capture_end))
+        except queue.Full:
+            failures.append("audio queue overflow")
+            raise sd.CallbackAbort
+
+    gate = KeywordGate(labels, args.threshold, args.cooldown_s)
+    ring = AudioWindows(hop)
+    device = args.input_device
+    if device is not None and device.isdecimal():
+        device = int(device)
+    duration_samples = round(args.seconds * SAMPLE_RATE) if args.seconds is not None else None
+    count, event_count, worst_ms = 0, 0, 0.0
+    print(f"Đang nghe ở {SAMPLE_RATE} Hz, {1000 * hop / SAMPLE_RATE:g} ms mỗi bước. Nhấn Ctrl+C để dừng.", flush=True)
+    try:
+        with sd.InputStream(device=device, samplerate=SAMPLE_RATE, blocksize=min(hop, 320), channels=1,
+                            dtype="float32", callback=callback) as stream:
+            while duration_samples is None or ring.end < duration_samples:
+                if failures:
+                    raise ScenarioError(f"microphone missed input: {failures[0]}")
+                try:
+                    audio, capture_end = chunks.get(timeout=0.2)
+                except queue.Empty:
+                    if not stream.active:
+                        raise ScenarioError("microphone stream stopped")
+                    continue
+                chunk_end = ring.end + audio.numel()
+                for end, window in ring.push(audio):
+                    started = time.perf_counter_ns()
+                    logits = engine.classify(engine.encode(engine.frontend(window)))
+                    event = gate.detect(logits, end / SAMPLE_RATE)
+                    elapsed = (time.perf_counter_ns() - started) * 1e-6
+                    worst_ms = max(worst_ms, elapsed)
+                    count += 1
+                    if event is not None:
+                        event_count += 1
+                        suffix = ""
+                        if capture_end is not None:
+                            window_end = capture_end - (chunk_end - end) / SAMPLE_RATE
+                            suffix = f" | audio-to-event {(stream.time - window_end) * 1000:.1f} ms"
+                        label, score = event
+                        print(f"{end / SAMPLE_RATE:9.3f}s | {label:12s} | {score:.3f}{suffix}", flush=True)
+    except KeyboardInterrupt:
+        pass
+    except sd.PortAudioError as error:
+        raise ScenarioError(f"microphone failed: {error}") from error
+    print(f"Đã xử lý {count} cửa sổ trong {ring.end / SAMPLE_RATE:.2f} s, "
+          f"phát hiện {event_count} sự kiện, suy luận tối đa {worst_ms:.2f} ms.", flush=True)
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--audio", type=Path, help="đo trên bản ghi WAV/FLAC thay vì mở micro")
+    source.add_argument("--gsc-keywords", type=int,
+                        help="số từ khóa kiểm tra GSC v2, đoạn âm thanh không xác định và đoạn chỉ có nhiễu cho mỗi nhóm")
+    parser.add_argument("--annotations", type=Path, help="JSON nhãn tham chiếu cho --audio; đặt [] nếu chỉ có âm thanh nền")
+    parser.add_argument("--data-root", type=Path, default=DEFAULT_DATA_ROOT)
+    parser.add_argument("--seed", type=int, default=59185, help="seed phát lại GSC")
+    parser.add_argument("--snr-db", type=float, default=15, help="tỷ lệ RMS tiếng nói/nền khi phát lại GSC")
+    parser.add_argument("--mode", choices=("baseline", "cached", "cached_opt", *COMPARISON_MODES),
+                        help="mặc định: cached_opt khi dùng micro, compare khi phát lại; compare-all chạy cả ba bộ máy")
+    parser.add_argument("--checkpoint", default="D16_09.pt")
+    parser.add_argument("--weights-root", type=Path, default=DEFAULT_WEIGHTS_ROOT)
+    parser.add_argument("--task", default="gsc_v2", help="thư mục con chứa trọng số, ví dụ mswc_en")
+    parser.add_argument("--hop-ms", type=int, default=100,
+                        help="khoảng thời gian dự đoán, theo bội số 10 ms; chế độ cached cần đủ phần chồng lấn")
+    parser.add_argument("--threads", type=int, default=1, help="số luồng suy luận CPU của PyTorch")
+    parser.add_argument("--threshold", type=float, default=0.8, help="xác suất từ khóa tối thiểu để phát sự kiện")
+    parser.add_argument("--cooldown-s", type=float, default=0.5, help="khoảng thời gian tối thiểu giữa các sự kiện của cùng từ khóa")
+    parser.add_argument("--match-tolerance-s", type=float, default=0.5,
+                        help="thời điểm cửa sổ khớp muộn nhất sau khi kết thúc nhãn tham chiếu")
+    parser.add_argument("--warmup", type=int, default=20, help="số cửa sổ phát lại loại khỏi phép đo ổn định")
+    parser.add_argument("--profile-ordered-path", action="store_true",
+                        help="đo riêng bộ chấm đường đi có thứ tự khi phát lại")
+    parser.add_argument("--seconds", type=float, help="dừng micro sau khoảng thời gian âm thanh này")
+    parser.add_argument("--input-device", help="ID micro hoặc một phần tên thiết bị từ sounddevice")
+    args = parser.parse_args()
+
+    replay = args.audio is not None or args.gsc_keywords is not None
+    args.mode = args.mode or ("compare" if replay else "cached_opt")
+    if not 10 <= args.hop_ms <= 1000 or args.hop_ms % 10:
+        parser.error("--hop-ms must be a multiple of 10 from 10 to 1000")
+    if args.threads <= 0 or args.warmup < 0:
+        parser.error("--threads must be positive and --warmup nonnegative")
+    if args.gsc_keywords is not None and args.gsc_keywords <= 0:
+        parser.error("--gsc-keywords must be positive")
+    if args.annotations is not None and args.audio is None:
+        parser.error("--annotations requires --audio")
+    if replay and (args.seconds is not None or args.input_device is not None):
+        parser.error("--seconds and --input-device apply to microphone mode")
+    if not replay and (args.mode in COMPARISON_MODES or args.profile_ordered_path):
+        parser.error("compare and ordered-path profiling require --audio or --gsc-keywords")
+    if args.seconds is not None and not (math.isfinite(args.seconds) and args.seconds >= 1):
+        parser.error("--seconds must be at least 1")
+    if not 0 < args.threshold <= 1 or not -60 <= args.snr_db <= 60:
+        parser.error("--threshold must be in (0, 1] and --snr-db in [-60, 60]")
+    for name in ("cooldown_s", "match_tolerance_s"):
+        value = getattr(args, name)
+        if not math.isfinite(value) or value < 0:
+            parser.error(f"--{name.replace('_', '-')} must be finite and nonnegative")
+    return args
+
+
+@torch.inference_mode()
+def main():
+    configure_terminal()
+    args = parse_args()
+    try:
+        torch.set_num_threads(args.threads)
+        checkpoint = resolve_checkpoint(args.checkpoint, args.weights_root, args.task)
+        model, info = load_model(checkpoint, "cpu")
+        if not isinstance(model, CircleMatch):
+            raise ScenarioError("Kịch bản R cần checkpoint CircleMatch")
+        labels = info["labels"]
+        frontend = MelFrontend().eval()
+        hop = args.hop_ms * SAMPLE_RATE // 1000
+        engines = {}
+        requested_engines = COMPARISON_MODES.get(args.mode, (args.mode,))
+        if "baseline" in requested_engines:
+            engines["baseline"] = Baseline(model, frontend)
+        if "cached" in requested_engines:
+            engines["cached"] = Cached(model, frontend, hop)
+        if "cached_opt" in requested_engines:
+            engines["cached_opt"] = Cached(model, frontend, hop, banded_path=True)
+        if args.audio is None and args.gsc_keywords is None:
+            print(f"{checkpoint.name} | bộ máy {args.mode} | Số luồng CPU: {args.threads}", flush=True)
+            run_microphone(engines[args.mode], labels, args, hop)
+            return 0
+
+        references = None
+        if args.audio is not None:
+            waveform = load_audio(args.audio)
+            if args.annotations is not None:
+                references = read_annotations(args.annotations, labels, waveform.shape[-1] / SAMPLE_RATE)
+            source = {
+                "audio": str(args.audio.resolve()),
+                "annotations": str(args.annotations.resolve()) if args.annotations else None,
+            }
+        else:
+            if info["dataset"] != "gsc_v2" or labels != list(GSC12_LABELS):
+                raise ScenarioError("--gsc-keywords cần checkpoint GSC v2 có 12 lớp")
+            waveform, references = assemble_gsc_stream(args.data_root, args.gsc_keywords, args.seed, args.snr_db)
+            source = {"gsc_v2_split": "testing", "target_clips": args.gsc_keywords, "seed": args.seed,
+                      "snr_db": args.snr_db, "reference_end": "ranh giới đoạn âm thanh được chèn"}
+        results = run_benchmark(engines, waveform, references, labels, args, hop)
+        results.update({"source": source, "checkpoint": checkpoint.name, "parameters": info["parameters"],
+                        "platform": platform.platform(), "processor": platform.processor(), "torch": torch.__version__,
+                        "cpu_threads": args.threads, "hop_ms": args.hop_ms, "threshold": args.threshold,
+                        "cooldown_s": args.cooldown_s, "match_tolerance_s": args.match_tolerance_s,
+                        "peak_process_rss_mib": peak_process_rss_mib(),
+                        "estimated_dense_work": estimate_dense_work(model, frontend, engines, hop)})
+        if args.profile_ordered_path:
+            profile = probe_ordered_path(model, frontend, waveform, hop)
+            results["ordered_path_only"] = profile["original_dp"]
+            results["ordered_path_profiling"] = profile
+        print(f"Đã đo {results['windows']} cửa sổ trên {results['audio_seconds']:.2f} giây âm thanh; chi tiết benchmark ở JSON bên dưới.", flush=True)
+        print(json.dumps(results, indent=2, ensure_ascii=False, allow_nan=False))
+        comparisons = results.get("comparisons_vs_baseline", {})
+        equivalent = all(result["logits_within_5e-4"] and result["different_top1_windows"] == 0
+                         and result["same_detection_labels_and_audio_times"] for result in comparisons.values())
+        return 0 if equivalent else 3
+    except (OSError, RuntimeError, ValueError, KeyError) as error:
+        print(f"[LỖI] {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

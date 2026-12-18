@@ -1,0 +1,28 @@
+================================================================================
+CircleMatch — Google Colab Missing Models / Seeds Training Script
+================================================================================
+Target:       mean_linear
+Dataset:      gsc_v2
+Device:       cuda (AMP: True)
+Epochs:       2 | Batch Size: 64 | LR: 0.003
+Output:       /kaggle/working/checkpoints_smoke/gsc_v2
+Seeds:        [59185]
+================================================================================
+
+========================================================
+STAGE 1: Training Mean pooling + linear baseline (Table 2)
+Paper Target: 92.06 +/- 0.47% | 2,412 parameters
+========================================================
+
+---> Training: D16_mean_linear_01 | Seed: 59185 | Params: 2412
+     Saving to: /kaggle/working/checkpoints_smoke/gsc_v2/D16_mean_linear_01_best.pt
+  Epoch   1/  2 | Train:  47.96% | Val:  70.69% (Best:  70.69% @ ep 1) | 22.5s
+  Epoch   2/  2 | Train:  73.40% | Val:  77.14% (Best:  77.14% @ ep 2) | 17.1s
+Finished D16_mean_linear_01 in 0.7 mins. Best val: 77.14% (epoch 2)
+Evaluating D16_mean_linear_01 on official TEST set using best checkpoint...
+*** TEST RESULT (D16_mean_linear_01) ***: Accuracy: 75.97% | Macro-F1: 75.32%
+
+================================================================================
+ALL TRAINING RUNS COMPLETED SUCCESSFULLY!
+================================================================================
+  mean_linear       : 75.97% across 1 run(s) -> [75.97137014314929]

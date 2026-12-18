@@ -1,0 +1,5 @@
+condition,prediction,accuracy,macro_f1,macro_recall,mean_confidence,prediction_change_rate,peak_frames,peak_order,peak_order_same_as_original,circular_feature_relative_l2_change
+original,left,100.0,16.666666666666664,16.666666666666664,0.7444986701011658,0.0,"[45, 59, 51, 61, 88]","[1, 3, 2, 4, 5]",True,0.0
+shift -20 frames,left,50.0,8.333333333333332,8.333333333333332,0.7556810975074768,0.5,"[25, 39, 31, 41, 68]","[1, 3, 2, 4, 5]",True,1.5657160763828302
+shift +20 frames,left,50.0,8.333333333333332,8.333333333333332,0.7137186527252197,0.5,"[65, 79, 71, 81, 49]","[5, 1, 3, 2, 4]",False,1.504209557056127
+compress 80%,left,50.0,8.333333333333332,8.333333333333332,0.8247241973876953,0.5,"[46, 57, 52, 59, 81]","[1, 3, 2, 4, 5]",True,0.3197834281712056

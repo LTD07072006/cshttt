@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222} .grid{stroke:#ddd;stroke-width:1} .axis{stroke:#333;stroke-width:2} .line{fill:none;stroke-width:3} .pt{stroke:#fff;stroke-width:1.5}</style>
+<text x="550.0" y="32" text-anchor="middle" font-size="22" font-weight="bold">CircleMatch Figure 3 reproduction</text>
+<text x="550.0" y="58" text-anchor="middle" font-size="13">MSWC accuracy vs. total trainable/backbone parameters</text>
+<line class="grid" x1="105" y1="600.0" x2="1055" y2="600.0"/>
+<text x="93" y="605.0" text-anchor="end" font-size="12">70%</text>
+<line class="grid" x1="105" y1="511.7" x2="1055" y2="511.7"/>
+<text x="93" y="516.7" text-anchor="end" font-size="12">75%</text>
+<line class="grid" x1="105" y1="423.3" x2="1055" y2="423.3"/>
+<text x="93" y="428.3" text-anchor="end" font-size="12">80%</text>
+<line class="grid" x1="105" y1="335.0" x2="1055" y2="335.0"/>
+<text x="93" y="340.0" text-anchor="end" font-size="12">85%</text>
+<line class="grid" x1="105" y1="246.7" x2="1055" y2="246.7"/>
+<text x="93" y="251.7" text-anchor="end" font-size="12">90%</text>
+<line class="grid" x1="105" y1="158.3" x2="1055" y2="158.3"/>
+<text x="93" y="163.3" text-anchor="end" font-size="12">95%</text>
+<line class="grid" x1="105" y1="70.0" x2="1055" y2="70.0"/>
+<text x="93" y="75.0" text-anchor="end" font-size="12">100%</text>
+<line class="grid" x1="113.6" y1="70" x2="113.6" y2="600"/>
+<text x="113.6" y="624" text-anchor="middle" font-size="12">1k</text>
+<line class="grid" x1="301.9" y1="70" x2="301.9" y2="600"/>
+<text x="301.9" y="624" text-anchor="middle" font-size="12">10k</text>
+<line class="grid" x1="490.2" y1="70" x2="490.2" y2="600"/>
+<text x="490.2" y="624" text-anchor="middle" font-size="12">100k</text>
+<line class="grid" x1="678.4" y1="70" x2="678.4" y2="600"/>
+<text x="678.4" y="624" text-anchor="middle" font-size="12">1M</text>
+<line class="grid" x1="866.7" y1="70" x2="866.7" y2="600"/>
+<text x="866.7" y="624" text-anchor="middle" font-size="12">10M</text>
+<line class="grid" x1="1055.0" y1="70" x2="1055.0" y2="600"/>
+<text x="1055.0" y="624" text-anchor="middle" font-size="12">100M</text>
+<line class="axis" x1="105" y1="600" x2="1055" y2="600"/>
+<line class="axis" x1="105" y1="600" x2="105" y2="70"/>
+<text x="580.0" y="665" text-anchor="middle" font-size="15">Total parameters (log scale)</text>
+<text x="22" y="335.0" transform="rotate(-90 22 335.0)" text-anchor="middle" font-size="15">Accuracy</text>
+<polyline class="line" stroke="#1769aa" points="140.0,423.1 187.9,290.0 241.5,241.5 299.8,195.9"/>
+<circle class="pt" cx="140.0" cy="423.1" r="6" fill="#1769aa"/>
+<text x="148.0" y="415.1" font-size="11">D4</text>
+<circle class="pt" cx="187.9" cy="290.0" r="6" fill="#1769aa"/>
+<text x="195.9" y="282.0" font-size="11">D8</text>
+<circle class="pt" cx="241.5" cy="241.5" r="6" fill="#1769aa"/>
+<text x="249.5" y="233.5" font-size="11">D16</text>
+<circle class="pt" cx="299.8" cy="195.9" r="6" fill="#1769aa"/>
+<text x="307.8" y="187.9" font-size="11">D32</text>
+<polyline class="line" stroke="#d1495b" points="125.0,499.8 171.5,301.4 224.6,216.7 283.5,182.0"/>
+<circle class="pt" cx="125.0" cy="499.8" r="6" fill="#d1495b"/>
+<text x="133.0" y="491.8" font-size="11">D4</text>
+<circle class="pt" cx="171.5" cy="301.4" r="6" fill="#d1495b"/>
+<text x="179.5" y="293.4" font-size="11">D8</text>
+<circle class="pt" cx="224.6" cy="216.7" r="6" fill="#d1495b"/>
+<text x="232.6" y="208.7" font-size="11">D16</text>
+<circle class="pt" cx="283.5" cy="182.0" r="6" fill="#d1495b"/>
+<text x="291.5" y="174.0" font-size="11">D32</text>
+<line class="line" stroke="#1769aa" x1="105" y1="630" x2="130" y2="630"/><text x="137" y="635" font-size="12">MSWC EN</text>
+<line class="line" stroke="#d1495b" x1="320" y1="630" x2="345" y2="630"/><text x="352" y="635" font-size="12">MSWC ES</text>
+<line class="line" stroke="#2a9d8f" x1="535" y1="630" x2="560" y2="630"/><text x="567" y="635" font-size="12">AST</text>
+<line class="line" stroke="#8e5ea2" x1="750" y1="630" x2="775" y2="630"/><text x="782" y="635" font-size="12">DistilHuBERT</text>
+</svg>

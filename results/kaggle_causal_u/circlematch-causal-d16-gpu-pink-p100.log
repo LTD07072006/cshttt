@@ -1,0 +1,262 @@
+[{"stream_name":"stderr","time":7.882315514,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.882382096,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.882389784,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.882394644,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.522227041,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.522259972,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.522264633,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.522268354,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.639085026,"data":"Mon Dec  7 06:06:48 2026       \n"}
+,{"stream_name":"stdout","time":15.639129703,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":15.639133903,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":15.639136747,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":15.639139641,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":15.639142448,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":15.639145227,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":15.639148017,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":15.691117391,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":15.691145443,"data":"| N/A   50C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":15.691150213,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":15.691154349,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":15.691157997,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":15.691162523,"data":"| N/A   51C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":15.691166934,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":15.69117158,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":15.691711412,"data":"\n"}
+,{"stream_name":"stdout","time":15.69174401,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":15.691749656,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":15.691765464,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":15.691770506,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":15.691774664,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":15.693716023,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":15.693735742,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":15.7801201,"data":"PyTorch: 2.11.0+cu130 | CUDA available: True\n"}
+,{"stream_name":"stdout","time":15.780140907,"data":"GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":15.780146944,"data":"Mon Dec  7 06:06:48 2026       \n"}
+,{"stream_name":"stdout","time":15.780152449,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":15.780157855,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":15.780163301,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":15.780168769,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":15.78017423,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":15.780179665,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":15.780185138,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":15.780190611,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":15.780196196,"data":"| N/A   50C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":15.780201652,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":15.78020713,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":15.780212683,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":15.780218126,"data":"| N/A   51C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":15.780223685,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":15.780229152,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":15.780234598,"data":"\n"}
+,{"stream_name":"stdout","time":15.780240196,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":15.780245626,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":15.780251128,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":15.780268079,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":15.780273359,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":15.780278932,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":15.780285146,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":16.254591199,"data":"soundfile: 0.14.0\n"}
+,{"stream_name":"stdout","time":16.980843017,"data":"Working directory ready: /tmp/CircleMatch\n"}
+,{"stream_name":"stdout","time":16.980871538,"data":"Files: ['circlematch', 'download_gsc.py', 'scenario_common.py', 'scenario_u_causal_recursive.py', 'weights']\n"}
+,{"stream_name":"stdout","time":16.980877519,"data":"Verified --pink-noise-aug present in mounted scenario_u_causal_recursive.py\n"}
+,{"stream_name":"stdout","time":16.994400195,"data":"Downloading GSC v0.02 from: https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz\n"}
+,{"stream_name":"stdout","time":74.748727105,"data":"Downloaded: 2316.4 MiB. Extracting...\n"}
+,{"stream_name":"stderr","time":74.94973236,"data":"/tmp/ipykernel_22/910915248.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":74.949759425,"data":"  tf.extractall(target)\n"}
+,{"stream_name":"stderr","time":74.949765162,"data":"\n"}
+,{"stream_name":"stderr","time":74.94977014,"data":"/tmp/ipykernel_22/910915248.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":74.94977579,"data":"  tf.extractall(target)\n"}
+,{"stream_name":"stdout","time":137.00367957,"data":"GSC v0.02 ready at: /tmp/DATA/speech_commands_v0.02\n"}
+,{"stream_name":"stdout","time":137.015819342,"data":"Running Branch C (Speed + White + Synthetic FFT Pink Noise): /usr/bin/python3 -u scenario_u_causal_recursive.py --data-root /tmp/DATA --width 16 --device cuda --amp --num-workers 2 --train-samples 0 --val-samples 0 --epochs-gen0 10 --epochs-gen1 15 --epochs-gen2 15 --epochs-gen3 10 --batch-size 256 --speed-aug --noise-aug --pink-noise-aug --noise-prob 0.35 --eval-robustness --output /kaggle/working/outputs/scenario_u_causal_gpu_speed_white_pink.json --checkpoint-out /kaggle/working/outputs/CausalCircleMatch_D16_gpu_speed_white_pink.pt\n"}
+,{"stream_name":"stdout","time":142.143007519,"data":"============================================================================================================\n"}
+,{"stream_name":"stdout","time":142.143038581,"data":"SCENARIO U — CAUSAL-CIRCLEMATCH-D16 + TỰ CẢI TIẾN ĐỆ QUY | device=cuda | speed_aug=True | noise_aug=True | pink_noise_aug=True\n"}
+,{"stream_name":"stdout","time":142.143045605,"data":"============================================================================================================\n"}
+,{"stream_name":"stdout","time":142.143050707,"data":"Đang nạp dữ liệu GSC v2 (train=FULL ~38k, val=FULL 4.445, test=FULL 4.890)...\n"}
+,{"stream_name":"stdout","time":142.345236032,"data":"============================================================================================================\n"}
+,{"stream_name":"stdout","time":142.34526927,"data":"SCENARIO U — CAUSAL-CIRCLEMATCH-D16 + TỰ CẢI TIẾN ĐỆ QUY | device=cuda | speed_aug=True | noise_aug=True | pink_noise_aug=True\n"}
+,{"stream_name":"stdout","time":142.345292112,"data":"============================================================================================================\n"}
+,{"stream_name":"stdout","time":142.345296529,"data":"Đang nạp dữ liệu GSC v2 (train=FULL ~38k, val=FULL 4.445, test=FULL 4.890)...\n"}
+,{"stream_name":"stdout","time":176.893222752,"data":"Đã nạp xong: train=36,923 | val=4,445 | test=4,890\n"}
+,{"stream_name":"stdout","time":177.097105109,"data":"Đã nạp xong: train=36,923 | val=4,445 | test=4,890\n"}
+,{"stream_name":"stdout","time":180.982796769,"data":"\n"}
+,{"stream_name":"stdout","time":180.982837132,"data":"[Teacher không nhân quả D16_09.pt | 3,238 params] Val=94.67% | Full Test (4.890)=95.23% (F1=95.22%, FAR=6.62%)\n"}
+,{"stream_name":"stdout","time":181.185690564,"data":"\n"}
+,{"stream_name":"stdout","time":181.185725695,"data":"[Teacher không nhân quả D16_09.pt | 3,238 params] Val=94.67% | Full Test (4.890)=95.23% (F1=95.22%, FAR=6.62%)\n"}
+,{"stream_name":"stdout","time":181.199011688,"data":"[Zero-shot Causal-D16 | 3,238 params] Val=90.73% | Full Test (4.890)=90.86% (Sụt -4.38 đpt do mất ngữ cảnh tương lai!)\n"}
+,{"stream_name":"stdout","time":181.402203504,"data":"[Zero-shot Causal-D16 | 3,238 params] Val=90.73% | Full Test (4.890)=90.86% (Sụt -4.38 đpt do mất ngữ cảnh tương lai!)\n"}
+,{"stream_name":"stdout","time":181.906651446,"data":"\n"}
+,{"stream_name":"stdout","time":181.909032788,"data":"--- Thế hệ M^(0): Causal Supervised Baseline (CE thuần, chưa tự chưng cất) ---\n"}
+,{"stream_name":"stdout","time":182.112374245,"data":"\n"}
+,{"stream_name":"stdout","time":182.112402728,"data":"--- Thế hệ M^(0): Causal Supervised Baseline (CE thuần, chưa tự chưng cất) ---\n"}
+,{"stream_name":"stdout","time":193.952351635,"data":"  [M^(0) CE-only | Ep 1/10] loss=0.5222 | val acc=93.50% (F1=93.54%, FAR=7.55%)\n"}
+,{"stream_name":"stdout","time":194.156637857,"data":"  [M^(0) CE-only | Ep 1/10] loss=0.5222 | val acc=93.50% (F1=93.54%, FAR=7.55%)\n"}
+,{"stream_name":"stdout","time":198.459895438,"data":"  [M^(0) CE-only | Ep 2/10] loss=0.4752 | val acc=92.85% (F1=92.86%, FAR=7.82%)\n"}
+,{"stream_name":"stdout","time":198.662396592,"data":"  [M^(0) CE-only | Ep 2/10] loss=0.4752 | val acc=92.85% (F1=92.86%, FAR=7.82%)\n"}
+,{"stream_name":"stdout","time":202.975341261,"data":"  [M^(0) CE-only | Ep 3/10] loss=0.4700 | val acc=93.50% (F1=93.50%, FAR=7.55%)\n"}
+,{"stream_name":"stdout","time":203.177676726,"data":"  [M^(0) CE-only | Ep 3/10] loss=0.4700 | val acc=93.50% (F1=93.50%, FAR=7.55%)\n"}
+,{"stream_name":"stdout","time":207.466913494,"data":"  [M^(0) CE-only | Ep 4/10] loss=0.4624 | val acc=94.08% (F1=94.10%, FAR=6.33%)\n"}
+,{"stream_name":"stdout","time":207.671018694,"data":"  [M^(0) CE-only | Ep 4/10] loss=0.4624 | val acc=94.08% (F1=94.10%, FAR=6.33%)\n"}
+,{"stream_name":"stdout","time":211.992472104,"data":"  [M^(0) CE-only | Ep 5/10] loss=0.4600 | val acc=93.68% (F1=93.64%, FAR=9.97%)\n"}
+,{"stream_name":"stdout","time":212.195454415,"data":"  [M^(0) CE-only | Ep 5/10] loss=0.4600 | val acc=93.68% (F1=93.64%, FAR=9.97%)\n"}
+,{"stream_name":"stdout","time":216.448720039,"data":"  [M^(0) CE-only | Ep 6/10] loss=0.4567 | val acc=93.81% (F1=93.83%, FAR=6.74%)\n"}
+,{"stream_name":"stdout","time":216.65171745,"data":"  [M^(0) CE-only | Ep 6/10] loss=0.4567 | val acc=93.81% (F1=93.83%, FAR=6.74%)\n"}
+,{"stream_name":"stdout","time":220.930005276,"data":"  [M^(0) CE-only | Ep 7/10] loss=0.4516 | val acc=93.57% (F1=93.60%, FAR=7.01%)\n"}
+,{"stream_name":"stdout","time":221.133531618,"data":"  [M^(0) CE-only | Ep 7/10] loss=0.4516 | val acc=93.57% (F1=93.60%, FAR=7.01%)\n"}
+,{"stream_name":"stdout","time":225.452477987,"data":"  [M^(0) CE-only | Ep 8/10] loss=0.4471 | val acc=93.77% (F1=93.79%, FAR=6.87%)\n"}
+,{"stream_name":"stdout","time":225.657625285,"data":"  [M^(0) CE-only | Ep 8/10] loss=0.4471 | val acc=93.77% (F1=93.79%, FAR=6.87%)\n"}
+,{"stream_name":"stdout","time":229.978238287,"data":"  [M^(0) CE-only | Ep 9/10] loss=0.4481 | val acc=94.08% (F1=94.07%, FAR=7.68%)\n"}
+,{"stream_name":"stdout","time":230.182008603,"data":"  [M^(0) CE-only | Ep 9/10] loss=0.4481 | val acc=94.08% (F1=94.07%, FAR=7.68%)\n"}
+,{"stream_name":"stdout","time":233.506617877,"data":"  [M^(0) CE-only | Ep 10/10] loss=0.4276 | val acc=94.15% (F1=94.15%, FAR=7.68%)\n"}
+,{"stream_name":"stdout","time":233.605079841,"data":"  =\u003e Gate: CHẤP NHẬN | Full Test=94.64% (F1=94.64%, FAR=6.13%)\n"}
+,{"stream_name":"stdout","time":233.605116761,"data":"\n"}
+,{"stream_name":"stdout","time":233.605121819,"data":"--- Thế hệ M^(1): Shift-Invariant Circular Descriptor + Logit Distillation từ T_nc ---\n"}
+,{"stream_name":"stdout","time":233.709591681,"data":"  [M^(0) CE-only | Ep 10/10] loss=0.4276 | val acc=94.15% (F1=94.15%, FAR=7.68%)\n"}
+,{"stream_name":"stdout","time":233.709626254,"data":"  =\u003e Gate: CHẤP NHẬN | Full Test=94.64% (F1=94.64%, FAR=6.13%)\n"}
+,{"stream_name":"stdout","time":233.70963159,"data":"\n"}
+,{"stream_name":"stdout","time":233.709635127,"data":"--- Thế hệ M^(1): Shift-Invariant Circular Descriptor + Logit Distillation từ T_nc ---\n"}
+,{"stream_name":"stdout","time":238.368498993,"data":"  [M^(1) Circular-Distill | Ep 1/15] loss=0.3187 | val acc=93.57% (F1=93.59%, FAR=7.14%)\n"}
+,{"stream_name":"stdout","time":238.576431793,"data":"  [M^(1) Circular-Distill | Ep 1/15] loss=0.3187 | val acc=93.57% (F1=93.59%, FAR=7.14%)\n"}
+,{"stream_name":"stdout","time":243.160621234,"data":"  [M^(1) Circular-Distill | Ep 2/15] loss=0.3200 | val acc=93.95% (F1=93.97%, FAR=7.01%)\n"}
+,{"stream_name":"stdout","time":243.363556834,"data":"  [M^(1) Circular-Distill | Ep 2/15] loss=0.3200 | val acc=93.95% (F1=93.97%, FAR=7.01%)\n"}
+,{"stream_name":"stdout","time":247.876636591,"data":"  [M^(1) Circular-Distill | Ep 3/15] loss=0.3095 | val acc=93.61% (F1=93.61%, FAR=9.03%)\n"}
+,{"stream_name":"stdout","time":248.082079268,"data":"  [M^(1) Circular-Distill | Ep 3/15] loss=0.3095 | val acc=93.61% (F1=93.61%, FAR=9.03%)\n"}
+,{"stream_name":"stdout","time":252.643631122,"data":"  [M^(1) Circular-Distill | Ep 4/15] loss=0.3152 | val acc=93.63% (F1=93.65%, FAR=7.14%)\n"}
+,{"stream_name":"stdout","time":252.845769012,"data":"  [M^(1) Circular-Distill | Ep 4/15] loss=0.3152 | val acc=93.63% (F1=93.65%, FAR=7.14%)\n"}
+,{"stream_name":"stdout","time":257.333319668,"data":"  [M^(1) Circular-Distill | Ep 5/15] loss=0.3101 | val acc=93.68% (F1=93.66%, FAR=9.57%)\n"}
+,{"stream_name":"stdout","time":257.536809643,"data":"  [M^(1) Circular-Distill | Ep 5/15] loss=0.3101 | val acc=93.68% (F1=93.66%, FAR=9.57%)\n"}
+,{"stream_name":"stdout","time":262.157879715,"data":"  [M^(1) Circular-Distill | Ep 6/15] loss=0.3097 | val acc=93.81% (F1=93.82%, FAR=8.09%)\n"}
+,{"stream_name":"stdout","time":262.360688011,"data":"  [M^(1) Circular-Distill | Ep 6/15] loss=0.3097 | val acc=93.81% (F1=93.82%, FAR=8.09%)\n"}
+,{"stream_name":"stdout","time":266.865268451,"data":"  [M^(1) Circular-Distill | Ep 7/15] loss=0.3032 | val acc=93.70% (F1=93.69%, FAR=8.76%)\n"}
+,{"stream_name":"stdout","time":267.068722076,"data":"  [M^(1) Circular-Distill | Ep 7/15] loss=0.3032 | val acc=93.70% (F1=93.69%, FAR=8.76%)\n"}
+,{"stream_name":"stdout","time":271.563416852,"data":"  [M^(1) Circular-Distill | Ep 8/15] loss=0.2976 | val acc=93.66% (F1=93.66%, FAR=8.22%)\n"}
+,{"stream_name":"stdout","time":271.772352096,"data":"  [M^(1) Circular-Distill | Ep 8/15] loss=0.2976 | val acc=93.66% (F1=93.66%, FAR=8.22%)\n"}
+,{"stream_name":"stdout","time":276.297481285,"data":"  [M^(1) Circular-Distill | Ep 9/15] loss=0.3046 | val acc=93.66% (F1=93.65%, FAR=9.03%)\n"}
+,{"stream_name":"stdout","time":276.501028704,"data":"  [M^(1) Circular-Distill | Ep 9/15] loss=0.3046 | val acc=93.66% (F1=93.65%, FAR=9.03%)\n"}
+,{"stream_name":"stdout","time":281.007977402,"data":"  [M^(1) Circular-Distill | Ep 10/15] loss=0.3093 | val acc=93.90% (F1=93.89%, FAR=8.36%)\n"}
+,{"stream_name":"stdout","time":281.210457284,"data":"  [M^(1) Circular-Distill | Ep 10/15] loss=0.3093 | val acc=93.90% (F1=93.89%, FAR=8.36%)\n"}
+,{"stream_name":"stdout","time":285.795883779,"data":"  [M^(1) Circular-Distill | Ep 11/15] loss=0.3053 | val acc=93.86% (F1=93.86%, FAR=8.36%)\n"}
+,{"stream_name":"stdout","time":285.998449984,"data":"  [M^(1) Circular-Distill | Ep 11/15] loss=0.3053 | val acc=93.86% (F1=93.86%, FAR=8.36%)\n"}
+,{"stream_name":"stdout","time":290.456885763,"data":"  [M^(1) Circular-Distill | Ep 12/15] loss=0.3052 | val acc=93.99% (F1=93.99%, FAR=8.09%)\n"}
+,{"stream_name":"stdout","time":290.659623057,"data":"  [M^(1) Circular-Distill | Ep 12/15] loss=0.3052 | val acc=93.99% (F1=93.99%, FAR=8.09%)\n"}
+,{"stream_name":"stdout","time":295.248893229,"data":"  [M^(1) Circular-Distill | Ep 13/15] loss=0.2916 | val acc=93.88% (F1=93.88%, FAR=8.49%)\n"}
+,{"stream_name":"stdout","time":295.454720126,"data":"  [M^(1) Circular-Distill | Ep 13/15] loss=0.2916 | val acc=93.88% (F1=93.88%, FAR=8.49%)\n"}
+,{"stream_name":"stdout","time":299.970775902,"data":"  [M^(1) Circular-Distill | Ep 14/15] loss=0.2984 | val acc=93.90% (F1=93.89%, FAR=8.49%)\n"}
+,{"stream_name":"stdout","time":300.173776068,"data":"  [M^(1) Circular-Distill | Ep 14/15] loss=0.2984 | val acc=93.90% (F1=93.89%, FAR=8.49%)\n"}
+,{"stream_name":"stdout","time":303.603401569,"data":"  [M^(1) Circular-Distill | Ep 15/15] loss=0.2823 | val acc=94.06% (F1=94.05%, FAR=7.68%)\n"}
+,{"stream_name":"stdout","time":303.704690421,"data":"  =\u003e Gate: TỪ CHỐI | Full Test=94.70% (F1=94.70%, FAR=5.88%)\n"}
+,{"stream_name":"stdout","time":303.704728507,"data":"\n"}
+,{"stream_name":"stdout","time":303.704734554,"data":"--- Thế hệ M^(2): Tự chẩn đoán lỗi M^(1) + Hard-Sample Mining + Margin Refinement ---\n"}
+,{"stream_name":"stdout","time":303.810419253,"data":"  [M^(1) Circular-Distill | Ep 15/15] loss=0.2823 | val acc=94.06% (F1=94.05%, FAR=7.68%)\n"}
+,{"stream_name":"stdout","time":303.810445069,"data":"  =\u003e Gate: TỪ CHỐI | Full Test=94.70% (F1=94.70%, FAR=5.88%)\n"}
+,{"stream_name":"stdout","time":303.810452991,"data":"\n"}
+,{"stream_name":"stdout","time":303.810457806,"data":"--- Thế hệ M^(2): Tự chẩn đoán lỗi M^(1) + Hard-Sample Mining + Margin Refinement ---\n"}
+,{"stream_name":"stdout","time":304.48203249,"data":"  (Tự chẩn đoán M^(1) trên train: 5.79% mẫu lỗi được đẩy trọng số ưu tiên)\n"}
+,{"stream_name":"stdout","time":304.686987561,"data":"  (Tự chẩn đoán M^(1) trên train: 5.79% mẫu lỗi được đẩy trọng số ưu tiên)\n"}
+,{"stream_name":"stdout","time":309.298024684,"data":"  [M^(2) Recursive-Hard | Ep 1/15] loss=0.3695 | val acc=94.02% (F1=94.02%, FAR=7.01%)\n"}
+,{"stream_name":"stdout","time":309.500667278,"data":"  [M^(2) Recursive-Hard | Ep 1/15] loss=0.3695 | val acc=94.02% (F1=94.02%, FAR=7.01%)\n"}
+,{"stream_name":"stdout","time":314.137425582,"data":"  [M^(2) Recursive-Hard | Ep 2/15] loss=0.3637 | val acc=93.66% (F1=93.67%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":314.340668179,"data":"  [M^(2) Recursive-Hard | Ep 2/15] loss=0.3637 | val acc=93.66% (F1=93.67%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":318.867720715,"data":"  [M^(2) Recursive-Hard | Ep 3/15] loss=0.3707 | val acc=93.86% (F1=93.86%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":319.072535644,"data":"  [M^(2) Recursive-Hard | Ep 3/15] loss=0.3707 | val acc=93.86% (F1=93.86%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":323.760854311,"data":"  [M^(2) Recursive-Hard | Ep 4/15] loss=0.3717 | val acc=93.77% (F1=93.78%, FAR=6.33%)\n"}
+,{"stream_name":"stdout","time":323.964948367,"data":"  [M^(2) Recursive-Hard | Ep 4/15] loss=0.3717 | val acc=93.77% (F1=93.78%, FAR=6.33%)\n"}
+,{"stream_name":"stdout","time":328.556447521,"data":"  [M^(2) Recursive-Hard | Ep 5/15] loss=0.3593 | val acc=93.95% (F1=93.94%, FAR=7.68%)\n"}
+,{"stream_name":"stdout","time":328.761932261,"data":"  [M^(2) Recursive-Hard | Ep 5/15] loss=0.3593 | val acc=93.95% (F1=93.94%, FAR=7.68%)\n"}
+,{"stream_name":"stdout","time":333.361849693,"data":"  [M^(2) Recursive-Hard | Ep 6/15] loss=0.3625 | val acc=93.90% (F1=93.90%, FAR=7.82%)\n"}
+,{"stream_name":"stdout","time":333.56564545,"data":"  [M^(2) Recursive-Hard | Ep 6/15] loss=0.3625 | val acc=93.90% (F1=93.90%, FAR=7.82%)\n"}
+,{"stream_name":"stdout","time":338.130524586,"data":"  [M^(2) Recursive-Hard | Ep 7/15] loss=0.3583 | val acc=93.97% (F1=93.99%, FAR=6.87%)\n"}
+,{"stream_name":"stdout","time":338.3391117,"data":"  [M^(2) Recursive-Hard | Ep 7/15] loss=0.3583 | val acc=93.97% (F1=93.99%, FAR=6.87%)\n"}
+,{"stream_name":"stdout","time":343.006063211,"data":"  [M^(2) Recursive-Hard | Ep 8/15] loss=0.3586 | val acc=93.90% (F1=93.91%, FAR=6.87%)\n"}
+,{"stream_name":"stdout","time":343.208629544,"data":"  [M^(2) Recursive-Hard | Ep 8/15] loss=0.3586 | val acc=93.90% (F1=93.91%, FAR=6.87%)\n"}
+,{"stream_name":"stdout","time":347.766370063,"data":"  [M^(2) Recursive-Hard | Ep 9/15] loss=0.3606 | val acc=93.99% (F1=94.00%, FAR=7.14%)\n"}
+,{"stream_name":"stdout","time":347.969630441,"data":"  [M^(2) Recursive-Hard | Ep 9/15] loss=0.3606 | val acc=93.99% (F1=94.00%, FAR=7.14%)\n"}
+,{"stream_name":"stdout","time":352.605885474,"data":"  [M^(2) Recursive-Hard | Ep 10/15] loss=0.3580 | val acc=93.77% (F1=93.78%, FAR=7.82%)\n"}
+,{"stream_name":"stdout","time":352.808399946,"data":"  [M^(2) Recursive-Hard | Ep 10/15] loss=0.3580 | val acc=93.77% (F1=93.78%, FAR=7.82%)\n"}
+,{"stream_name":"stdout","time":357.427008827,"data":"  [M^(2) Recursive-Hard | Ep 11/15] loss=0.3597 | val acc=93.86% (F1=93.88%, FAR=7.01%)\n"}
+,{"stream_name":"stdout","time":357.629747005,"data":"  [M^(2) Recursive-Hard | Ep 11/15] loss=0.3597 | val acc=93.86% (F1=93.88%, FAR=7.01%)\n"}
+,{"stream_name":"stdout","time":362.549033357,"data":"  [M^(2) Recursive-Hard | Ep 12/15] loss=0.3558 | val acc=93.88% (F1=93.88%, FAR=8.09%)\n"}
+,{"stream_name":"stdout","time":362.75464995,"data":"  [M^(2) Recursive-Hard | Ep 12/15] loss=0.3558 | val acc=93.88% (F1=93.88%, FAR=8.09%)\n"}
+,{"stream_name":"stdout","time":367.545285303,"data":"  [M^(2) Recursive-Hard | Ep 13/15] loss=0.3551 | val acc=94.06% (F1=94.06%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":367.747726425,"data":"  [M^(2) Recursive-Hard | Ep 13/15] loss=0.3551 | val acc=94.06% (F1=94.06%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":372.60268855,"data":"  [M^(2) Recursive-Hard | Ep 14/15] loss=0.3573 | val acc=94.04% (F1=94.04%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":372.814453182,"data":"  [M^(2) Recursive-Hard | Ep 14/15] loss=0.3573 | val acc=94.04% (F1=94.04%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":376.432444749,"data":"  [M^(2) Recursive-Hard | Ep 15/15] loss=0.3383 | val acc=94.08% (F1=94.09%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":376.534093813,"data":"  =\u003e Gate: TỪ CHỐI / HỘI TỤ | Full Test=94.56% (F1=94.56%, FAR=5.76%)\n"}
+,{"stream_name":"stdout","time":376.534143701,"data":"\n"}
+,{"stream_name":"stdout","time":376.534169797,"data":"Đang đánh giá độ bền Biến tốc (0.8x, 1.2x) \u0026 Nhiễu trắng (10 dB) trên 4.890 mẫu test...\n"}
+,{"stream_name":"stdout","time":376.636496992,"data":"  [M^(2) Recursive-Hard | Ep 15/15] loss=0.3383 | val acc=94.08% (F1=94.09%, FAR=7.41%)\n"}
+,{"stream_name":"stdout","time":376.636536777,"data":"  =\u003e Gate: TỪ CHỐI / HỘI TỤ | Full Test=94.56% (F1=94.56%, FAR=5.76%)\n"}
+,{"stream_name":"stdout","time":376.63654356,"data":"\n"}
+,{"stream_name":"stdout","time":376.636547247,"data":"Đang đánh giá độ bền Biến tốc (0.8x, 1.2x) \u0026 Nhiễu trắng (10 dB) trên 4.890 mẫu test...\n"}
+,{"stream_name":"stdout","time":380.191704772,"data":"  [stretch_0.8x] Non-Causal=85.67% | Causal-Recursive=83.11% (-2.56 đpt)\n"}
+,{"stream_name":"stdout","time":380.394681411,"data":"  [stretch_0.8x] Non-Causal=85.67% | Causal-Recursive=83.11% (-2.56 đpt)\n"}
+,{"stream_name":"stdout","time":380.574575367,"data":"  [stretch_1.2x] Non-Causal=82.94% | Causal-Recursive=81.86% (-1.08 đpt)\n"}
+,{"stream_name":"stdout","time":380.777035597,"data":"  [stretch_1.2x] Non-Causal=82.94% | Causal-Recursive=81.86% (-1.08 đpt)\n"}
+,{"stream_name":"stdout","time":380.926696612,"data":"  [white_10db  ] Non-Causal=75.52% | Causal-Recursive=88.26% (+12.74 đpt)\n"}
+,{"stream_name":"stdout","time":381.12908669,"data":"  [white_10db  ] Non-Causal=75.52% | Causal-Recursive=88.26% (+12.74 đpt)\n"}
+,{"stream_name":"stdout","time":381.27730359,"data":"  [pink_fft_10db] Non-Causal=88.14% | Causal-Recursive=90.57% (+2.43 đpt)\n"}
+,{"stream_name":"stdout","time":381.277336122,"data":"\n"}
+,{"stream_name":"stdout","time":381.277340644,"data":"Đang kiểm chứng toán học tính nhân quả \u0026 đo benchmark streaming 10 frame/hop...\n"}
+,{"stream_name":"stdout","time":381.479820757,"data":"  [pink_fft_10db] Non-Causal=88.14% | Causal-Recursive=90.57% (+2.43 đpt)\n"}
+,{"stream_name":"stdout","time":381.479863212,"data":"\n"}
+,{"stream_name":"stdout","time":381.479870787,"data":"Đang kiểm chứng toán học tính nhân quả \u0026 đo benchmark streaming 10 frame/hop...\n"}
+,{"stream_name":"stdout","time":383.282646924,"data":"\n"}
+,{"stream_name":"stdout","time":383.282679277,"data":"============================================================================================================\n"}
+,{"stream_name":"stdout","time":383.282685032,"data":"BẢNG TỔNG HỢP: CAUSAL-CIRCLEMATCH ĐỆ QUY TRÊN FULL TEST GSC v2 (4.890 MẪU)\n"}
+,{"stream_name":"stdout","time":383.282690833,"data":"============================================================================================================\n"}
+,{"stream_name":"stdout","time":383.282695747,"data":"  Mô hình / Thế hệ đệ quy               Params  Test Acc  Macro-F1      FAR   Đúng/4890  Frames/hop\n"}
+,{"stream_name":"stdout","time":383.282700582,"data":"  ----------------------------------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":383.282705632,"data":"  Paper PDF Table 1 (D16 5-seed NC)      3,238    94.99%       n/a      n/a         n/a   101 (26*)\n"}
+,{"stream_name":"stdout","time":383.282709954,"data":"  Ref D16_09.pt (Non-Causal)             3,238    95.23%    95.22%    6.62%   4657/4890   101 (26*)\n"}
+,{"stream_name":"stdout","time":383.282714008,"data":"  Zero-shot Causal (không train)         3,238    90.86%    90.98%    7.84%   4443/4890 10 (Causal)\n"}
+,{"stream_name":"stdout","time":383.282730303,"data":"  M^(0) CE-only *                        3,238    94.64%    94.64%    6.13%   4628/4890 10 (Causal)\n"}
+,{"stream_name":"stdout","time":383.282734179,"data":"  M^(1) Circular-Distill (stop)          3,238    94.70%    94.70%    5.88%   4631/4890 10 (Causal)\n"}
+,{"stream_name":"stdout","time":383.282748247,"data":"  M^(2) Recursive-Hard (stop)            3,238    94.56%    94.56%    5.76%   4624/4890 10 (Causal)\n"}
+,{"stream_name":"stdout","time":383.282752313,"data":"\n"}
+,{"stream_name":"stdout","time":383.282757733,"data":"KIỂM CHỨNG NHÂN QUẢ \u0026 STREAMING (100 ms hop = 10 frames):\n"}
+,{"stream_name":"stdout","time":383.282766362,"data":"  Rò rỉ tương lai (Future leakage): Non-causal = 0.082682 | Causal = 0.00000000 (STRICTLY CAUSAL = True)\n"}
+,{"stream_name":"stdout","time":383.282769323,"data":"  Sai số streaming theo chunk 10 frame vs full 101 frame: 0.00000000\n"}
+,{"stream_name":"stdout","time":383.282963872,"data":"  RAM bộ đệm trạng thái streaming: 1792 bytes (FP32) | 448 bytes (INT8)\n"}
+,{"stream_name":"stdout","time":383.282972404,"data":"  Tiết kiệm MACs Encoder+Matching: Non-causal Cached (R) = 74.26% | Causal Streaming (U) = 90.1%\n"}
+,{"stream_name":"stdout","time":383.282976574,"data":"  Độ trễ Encoder+Matching CPU (P50): 101f=2.446 ms | Cached 26f=2.265 ms | Causal 10f=2.526 ms (Nhanh hơn 0.97x vs Baseline, 0.9x vs Cached R)\n"}
+,{"stream_name":"stdout","time":383.282980914,"data":"\n"}
+,{"stream_name":"stdout","time":383.282984591,"data":"Đã lưu báo cáo JSON tại: /kaggle/working/outputs/scenario_u_causal_gpu_speed_white_pink.json\n"}
+,{"stream_name":"stdout","time":383.282988666,"data":"Đã lưu checkpoint tại: /kaggle/working/outputs/CausalCircleMatch_D16_gpu_speed_white_pink.pt\n"}
+,{"stream_name":"stdout","time":383.486046839,"data":"\n"}
+,{"stream_name":"stdout","time":383.486084069,"data":"============================================================================================================\n"}
+,{"stream_name":"stdout","time":383.486088246,"data":"BẢNG TỔNG HỢP: CAUSAL-CIRCLEMATCH ĐỆ QUY TRÊN FULL TEST GSC v2 (4.890 MẪU)\n"}
+,{"stream_name":"stdout","time":383.48609206,"data":"============================================================================================================\n"}
+,{"stream_name":"stdout","time":383.486094991,"data":"  Mô hình / Thế hệ đệ quy               Params  Test Acc  Macro-F1      FAR   Đúng/4890  Frames/hop\n"}
+,{"stream_name":"stdout","time":383.486098053,"data":"  ----------------------------------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":383.486101085,"data":"  Paper PDF Table 1 (D16 5-seed NC)      3,238    94.99%       n/a      n/a         n/a   101 (26*)\n"}
+,{"stream_name":"stdout","time":383.486119453,"data":"  Ref D16_09.pt (Non-Causal)             3,238    95.23%    95.22%    6.62%   4657/4890   101 (26*)\n"}
+,{"stream_name":"stdout","time":383.486124383,"data":"  Zero-shot Causal (không train)         3,238    90.86%    90.98%    7.84%   4443/4890 10 (Causal)\n"}
+,{"stream_name":"stdout","time":383.486140618,"data":"  M^(0) CE-only *                        3,238    94.64%    94.64%    6.13%   4628/4890 10 (Causal)\n"}
+,{"stream_name":"stdout","time":383.486145273,"data":"  M^(1) Circular-Distill (stop)          3,238    94.70%    94.70%    5.88%   4631/4890 10 (Causal)\n"}
+,{"stream_name":"stdout","time":383.486150077,"data":"  M^(2) Recursive-Hard (stop)            3,238    94.56%    94.56%    5.76%   4624/4890 10 (Causal)\n"}
+,{"stream_name":"stdout","time":383.486154606,"data":"\n"}
+,{"stream_name":"stdout","time":383.486158283,"data":"KIỂM CHỨNG NHÂN QUẢ \u0026 STREAMING (100 ms hop = 10 frames):\n"}
+,{"stream_name":"stdout","time":383.486162631,"data":"  Rò rỉ tương lai (Future leakage): Non-causal = 0.082682 | Causal = 0.00000000 (STRICTLY CAUSAL = True)\n"}
+,{"stream_name":"stdout","time":383.486166758,"data":"  Sai số streaming theo chunk 10 frame vs full 101 frame: 0.00000000\n"}
+,{"stream_name":"stdout","time":383.486191146,"data":"  RAM bộ đệm trạng thái streaming: 1792 bytes (FP32) | 448 bytes (INT8)\n"}
+,{"stream_name":"stdout","time":383.486194441,"data":"  Tiết kiệm MACs Encoder+Matching: Non-causal Cached (R) = 74.26% | Causal Streaming (U) = 90.1%\n"}
+,{"stream_name":"stdout","time":383.486209096,"data":"  Độ trễ Encoder+Matching CPU (P50): 101f=2.446 ms | Cached 26f=2.265 ms | Causal 10f=2.526 ms (Nhanh hơn 0.97x vs Baseline, 0.9x vs Cached R)\n"}
+,{"stream_name":"stdout","time":383.486211803,"data":"\n"}
+,{"stream_name":"stdout","time":383.486214039,"data":"Đã lưu báo cáo JSON tại: /kaggle/working/outputs/scenario_u_causal_gpu_speed_white_pink.json\n"}
+,{"stream_name":"stdout","time":383.486216859,"data":"Đã lưu checkpoint tại: /kaggle/working/outputs/CausalCircleMatch_D16_gpu_speed_white_pink.pt\n"}
+,{"stream_name":"stdout","time":388.169470274,"data":"========================================================================================================\n"}
+,{"stream_name":"stdout","time":388.169511691,"data":"TONG HOP KET QUA KAGGLE GPU — BRANCH C (SPEED + WHITE + SYNTHETIC FFT PINK NOISE)\n"}
+,{"stream_name":"stdout","time":388.169517823,"data":"========================================================================================================\n"}
+,{"stream_name":"stdout","time":388.169522141,"data":"Ref D16_09 (Non-Causal) : Clean 95.23% | Str0.8 85.67% | Str1.2 82.94% | White10 75.52% | PinkFFT10 88.14%\n"}
+,{"stream_name":"stdout","time":388.169526328,"data":"Causal-D16 Branch C     : Clean 94.64% (FAR 6.13%) | Str0.8 83.11% | Str1.2 81.86% | White10 88.26% | PinkFFT10 90.57%\n"}
+,{"stream_name":"stdout","time":388.169530547,"data":"========================================================================================================\n"}
+,{"stream_name":"stderr","time":391.792272175,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":391.792306707,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":391.968170522,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":391.968196,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":392.823705989,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":392.915173734,"data":"[NbConvertApp] Writing 23015 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":395.801703966,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":396.377689676,"data":"[NbConvertApp] Writing 309501 bytes to __results__.html\n"}
+]

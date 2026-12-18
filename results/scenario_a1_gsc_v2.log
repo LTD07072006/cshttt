@@ -1,0 +1,23 @@
+==============================================================================================================
+SCENARIO A.1 — TABLE 1 + FIGURE 2 (GSC v1/v2 ACCURACY–PARAMETER TRADE-OFF)
+==============================================================================================================
+Configuration: official testing split | data_seed=59185 | FP32 | device=cpu
+Paper values are reported by the authors; group values are evaluated from public checkpoints.
+Figure 2 covers the GSC v1/v2 subset; Table 1 rows below include MSWC EN31/ES20 as well.
+
+  Dataset  Model  Params  Paper accuracy       Group accuracy       Delta     Macro-F1  Macro-recall
+  ---------------------------------------------------------------------------------------------------------
+  gsc_v2     D4    982  86.94 +/- 1.28%  86.94 +/- 1.28%    -0.00     86.70%        86.90%
+  gsc_v2     D8  1,702  92.11 +/- 0.61%  92.11 +/- 0.61%    +0.00     92.10%        92.09%
+  gsc_v2    D16  3,238  94.99 +/- 0.28%  94.99 +/- 0.28%    +0.00     94.97%        94.98%
+  gsc_v2    D32  6,694  96.23 +/- 0.08%  96.23 +/- 0.08%    -0.00     96.21%        96.22%
+  gsc_v2   MeanPool  2,412  92.06 +/- 0.47%  92.99 +/- 0.35%    +0.93     92.97%        92.97%
+
+Figure 2 baseline references:
+  SparkNet             | paper figure only; no checkpoint/implementation in this repository
+  BC-ResNet            | paper figure only; no checkpoint/implementation in this repository
+  TinySpeech           | paper figure only; no checkpoint/implementation in this repository
+  DS-ResNet10          | paper figure only; no checkpoint/implementation in this repository
+  res8-narrow          | paper figure only; no checkpoint/implementation in this repository
+
+Figure 2 requires the published baseline points shown in the paper; no SparkNet/BC-ResNet/TinySpeech checkpoints are bundled here.

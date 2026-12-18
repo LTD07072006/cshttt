@@ -1,0 +1,206 @@
+{
+  "dataset": "gsc_v2",
+  "paper_table_1_d32": {
+    "accuracy_mean": 96.23,
+    "accuracy_sd": 0.08,
+    "parameters": 6694
+  },
+  "teacher_checkpoints": [
+    "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_01.pt",
+    "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_02.pt",
+    "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D32_03.pt"
+  ],
+  "parameters": {
+    "original": 6694,
+    "control": 6694,
+    "distilled": 6694,
+    "ensemble": 20082
+  },
+  "settings": {
+    "data_root": "D:\\cshttt\\DATA",
+    "weights_root": "D:\\cshttt\\CircleMatch\\weights",
+    "train_samples": 12000,
+    "epochs": 4,
+    "batch_size": 128,
+    "threads": 3,
+    "data_seed": 59185,
+    "seed": 71,
+    "lr": 0.0003,
+    "temperature": 2.0,
+    "distill_weight": 0.75,
+    "output": "results\\scenario_o_distill_d32.json",
+    "checkpoint_out": "checkpoints\\experiments\\D32_distilled.pt"
+  },
+  "training": {
+    "source": {
+      "samples": 36923,
+      "labels": [
+        "unknown",
+        "silence",
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go"
+      ],
+      "records_sha256": "322a48327e175973d573196b2aac88dd47fa509cb6484643475d9ebd9d30be38",
+      "order_sha256": "446de9712a1d49838931b87a7c7209f48fc74441edb8b428f5c7d3b7ca35e9a6",
+      "split_sha256": {
+        "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+        "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+      }
+    },
+    "samples_used": 12000,
+    "views_per_sample": 1
+  },
+  "validation": {
+    "source": {
+      "samples": 4445,
+      "labels": [
+        "unknown",
+        "silence",
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go"
+      ],
+      "records_sha256": "02e3b10bd29738a385811b81574481e15b3aa3067489309b9c6067da337e5cfc",
+      "order_sha256": "bca3994404ff809d1d89e2dfa46177234d370ed38526546fad61a1f3495bc3e9",
+      "split_sha256": {
+        "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+        "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+      }
+    },
+    "original_accuracy": 95.6580400466919,
+    "control": {
+      "best_epoch": 4,
+      "history": [
+        {
+          "epoch": 1,
+          "accuracy": 95.54555680539933,
+          "correct": 4247
+        },
+        {
+          "epoch": 2,
+          "accuracy": 95.61304836895388,
+          "correct": 4250
+        },
+        {
+          "epoch": 3,
+          "accuracy": 95.59055118110236,
+          "correct": 4249
+        },
+        {
+          "epoch": 4,
+          "accuracy": 95.65804274465692,
+          "correct": 4252
+        }
+      ]
+    },
+    "distilled": {
+      "best_epoch": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "accuracy": 95.50056242969629,
+          "correct": 4245
+        },
+        {
+          "epoch": 2,
+          "accuracy": 95.59055118110236,
+          "correct": 4249
+        },
+        {
+          "epoch": 3,
+          "accuracy": 95.6355455568054,
+          "correct": 4251
+        },
+        {
+          "epoch": 4,
+          "accuracy": 95.61304836895388,
+          "correct": 4250
+        }
+      ]
+    }
+  },
+  "test_source": {
+    "samples": 4890,
+    "labels": [
+      "unknown",
+      "silence",
+      "yes",
+      "no",
+      "up",
+      "down",
+      "left",
+      "right",
+      "on",
+      "off",
+      "stop",
+      "go"
+    ],
+    "records_sha256": "bb6e95d8408cc524dcecdc24ceaa5d009d9a021a3effa33da3ed283b8c48bd11",
+    "order_sha256": "bba75f81c241d80b9683a013aaf5d6097f96e07a30d80bffe68974e6cdd2a6a1",
+    "split_sha256": {
+      "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2",
+      "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5"
+    }
+  },
+  "test": {
+    "original": {
+      "accuracy": 96.31901840490798,
+      "macro_f1": 96.30058237154432,
+      "macro_recall": 96.30024491637714,
+      "false_alarm_rate": 6.25,
+      "samples": 4890
+    },
+    "control": {
+      "accuracy": 95.97137014314929,
+      "macro_f1": 95.95605784860504,
+      "macro_recall": 95.95496428033087,
+      "false_alarm_rate": 6.004901960784314,
+      "samples": 4890
+    },
+    "distilled": {
+      "accuracy": 96.09406952965236,
+      "macro_f1": 96.07161117818774,
+      "macro_recall": 96.07304735699961,
+      "false_alarm_rate": 6.372549019607843,
+      "samples": 4890
+    },
+    "ensemble": {
+      "accuracy": 97.21881390593047,
+      "macro_f1": 97.20586796538329,
+      "macro_recall": 97.20817443303189,
+      "false_alarm_rate": 4.166666666666667,
+      "samples": 4890
+    }
+  },
+  "paired": {
+    "distilled_vs_original": {
+      "fixed": 16,
+      "broken": 27,
+      "net": -11,
+      "delta_pp": -0.2249488752556237,
+      "mcnemar_exact_p": 0.12628947438543037
+    },
+    "distilled_vs_control": {
+      "fixed": 25,
+      "broken": 19,
+      "net": 6,
+      "delta_pp": 0.12269938650306748,
+      "mcnemar_exact_p": 0.4513808323961257
+    }
+  }
+}

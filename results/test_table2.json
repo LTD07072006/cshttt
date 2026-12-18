@@ -1,0 +1,612 @@
+{
+  "metadata": {
+    "paper": "arXiv:2609.20070v1",
+    "repository": "https://github.com/ora942878/CircleMatch",
+    "device": "cpu",
+    "threads": 2,
+    "batch_size": 256,
+    "workers": 0,
+    "data_seed": 59185,
+    "data_roots": {
+      "gsc_v1": "D:\\cshttt\\DATA\\speech_commands_v0.01",
+      "gsc_v2": "D:\\cshttt\\DATA\\speech_commands_v0.02",
+      "mswc_en": "D:\\cshttt\\DATA\\mswc_microset\\mswc_microset",
+      "mswc_es": "D:\\cshttt\\DATA\\mswc_microset\\mswc_microset"
+    },
+    "weights_root": "D:\\cshttt\\CircleMatch\\weights"
+  },
+  "table2": {
+    "Full Circle-D16": {
+      "status": "ok",
+      "checkpoints": [
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_09.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.20505903518029273,
+            "accuracy": 95.23517382413088,
+            "macro_f1": 95.21639997338647,
+            "macro_recall": 95.22682578633655,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "full",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        },
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_10.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.2029709748695233,
+            "accuracy": 95.19427402862986,
+            "macro_f1": 95.17864064819287,
+            "macro_recall": 95.18891882298668,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "full",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        },
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_11.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.22429337642919311,
+            "accuracy": 94.64212678936606,
+            "macro_f1": 94.6022013538794,
+            "macro_recall": 94.6223746985528,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "full",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        },
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_12.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.20032455628634963,
+            "accuracy": 95.15337423312883,
+            "macro_f1": 95.13911776885942,
+            "macro_recall": 95.12396164106094,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "full",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        },
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_13.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.20995942307883733,
+            "accuracy": 94.74437627811861,
+            "macro_f1": 94.72175564867743,
+            "macro_recall": 94.72366398434305,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "full",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        }
+      ],
+      "available_seeds": 5,
+      "expected_seeds": 5,
+      "mean_accuracy": 94.99386503067485,
+      "std_accuracy": 0.27829899118534074,
+      "parameters": 3238,
+      "paper": {
+        "accuracy": 94.99,
+        "std": 0.28,
+        "delta": null,
+        "parameters": 3238
+      },
+      "delta_accuracy": 0.0038650306748593266
+    },
+    "w/o circular statistics": {
+      "status": "ok",
+      "checkpoints": [
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_03.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.23853343805652455,
+            "accuracy": 93.70143149284253,
+            "macro_f1": 93.68627478505155,
+            "macro_recall": 93.67829880770229,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "no_circular",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        },
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_04.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.22309120145068334,
+            "accuracy": 94.39672801635992,
+            "macro_f1": 94.38040408886098,
+            "macro_recall": 94.37508200373902,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "no_circular",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        }
+      ],
+      "available_seeds": 2,
+      "expected_seeds": 2,
+      "mean_accuracy": 94.04907975460122,
+      "std_accuracy": 0.4916488867145747,
+      "parameters": 3238,
+      "paper": {
+        "accuracy": 93.72,
+        "std": 0.79,
+        "delta": -1.27,
+        "parameters": 3238
+      },
+      "delta_accuracy": 0.3290797546012243
+    },
+    "w/o cross moments": {
+      "status": "ok",
+      "checkpoints": [
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_05.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.22115792477301538,
+            "accuracy": 94.62167689161554,
+            "macro_f1": 94.58381593565551,
+            "macro_recall": 94.60102228597977,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "no_cross",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        },
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_06.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.2078627719469597,
+            "accuracy": 94.86707566462168,
+            "macro_f1": 94.86383833918866,
+            "macro_recall": 94.86494091867903,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "no_cross",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        }
+      ],
+      "available_seeds": 2,
+      "expected_seeds": 2,
+      "mean_accuracy": 94.74437627811861,
+      "std_accuracy": 0.17352313648750287,
+      "parameters": 3238,
+      "paper": {
+        "accuracy": 94.56,
+        "std": 0.49,
+        "delta": -0.43,
+        "parameters": 3238
+      },
+      "delta_accuracy": 0.1843762781186058
+    },
+    "w/o ordered-path score": {
+      "status": "ok",
+      "checkpoints": [
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_07.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.20268013745485394,
+            "accuracy": 94.82617586912066,
+            "macro_f1": 94.82598479789061,
+            "macro_recall": 94.81243909149217,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "no_path",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        },
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_08.pt",
+          "parameters": 3238,
+          "metrics": {
+            "loss": 0.21945315548247354,
+            "accuracy": 94.29447852760737,
+            "macro_f1": 94.29420269442171,
+            "macro_recall": 94.27785400562735,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "no_path",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        }
+      ],
+      "available_seeds": 2,
+      "expected_seeds": 2,
+      "mean_accuracy": 94.560327198364,
+      "std_accuracy": 0.3759667957229095,
+      "parameters": 3238,
+      "paper": {
+        "accuracy": 94.38,
+        "std": 0.35,
+        "delta": -0.62,
+        "parameters": 3238
+      },
+      "delta_accuracy": 0.18032719836401156
+    },
+    "Dense band projection": {
+      "status": "ok",
+      "checkpoints": [
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_01.pt",
+          "parameters": 6310,
+          "metrics": {
+            "loss": 0.17622488373871473,
+            "accuracy": 95.68507157464212,
+            "macro_f1": 95.6674755332541,
+            "macro_recall": 95.67780747413394,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "dense_bands",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        },
+        {
+          "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_02.pt",
+          "parameters": 6310,
+          "metrics": {
+            "loss": 0.17075355959816213,
+            "accuracy": 95.8282208588957,
+            "macro_f1": 95.81898130289697,
+            "macro_recall": 95.81254520114358,
+            "samples": 4890
+          },
+          "model_args": {
+            "ablation": "dense_bands",
+            "num_classes": 12,
+            "n_mels": 32,
+            "frontend_channels": 8,
+            "width": 16,
+            "depth": 2,
+            "band_groups": 4,
+            "band_channels": 4,
+            "kernel_size": 5,
+            "temporal_dilation": 1,
+            "update_shift": 1,
+            "dropout": 0.1,
+            "circular_states": 5,
+            "circular_harmonics": 2,
+            "circular_prototypes_per_state": 1,
+            "circular_prototype_mixture_temperature": 0.25,
+            "circular_class_conditioned_scorer": false,
+            "interblock_shuffle": false,
+            "circular_path_temperature": 0.25,
+            "circular_location_temperature": 1.0,
+            "circular_feature_mode": "full",
+            "circular_pace_features": false,
+            "circular_initial_duration_frames": 60.0,
+            "frontend_expansion_channels": 16,
+            "frontend_expansion_dilation": 1
+          }
+        }
+      ],
+      "available_seeds": 2,
+      "expected_seeds": 2,
+      "mean_accuracy": 95.75664621676891,
+      "std_accuracy": 0.10122182961770833,
+      "parameters": 6310,
+      "paper": {
+        "accuracy": 95.63,
+        "std": 0.37,
+        "delta": 0.64,
+        "parameters": 6310
+      },
+      "delta_accuracy": 0.1266462167689184
+    },
+    "Mean pooling + linear": {
+      "status": "not_run",
+      "reason": "No public checkpoint; use --train-mean-baseline.",
+      "available_seeds": 0,
+      "expected_seeds": 5,
+      "parameters": 2412,
+      "paper": {
+        "accuracy": 92.06,
+        "std": 0.47,
+        "delta": -2.93,
+        "parameters": 2412
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "script": "run_experiment_scenarios.py",
+    "scenarios": [
+      "D"
+    ],
+    "dataset": "GSC v2",
+    "split": "official testing",
+    "data_seed": 59185,
+    "precision": "FP32",
+    "device": "cpu",
+    "threads": 1,
+    "batch_size": 1,
+    "workers": 0,
+    "data_root": "D:\\cshttt\\DATA\\speech_commands_v0.02",
+    "weights_root": "D:\\cshttt\\CircleMatch\\weights"
+  },
+  "D_noise": {
+    "checkpoint": "D:\\cshttt\\CircleMatch\\weights\\gsc_v2\\D16_09.pt",
+    "parameters": 3238,
+    "noise_definition": "per-example white Gaussian noise scaled to the requested signal-to-noise ratio",
+    "conditions": {
+      "clean": {
+        "loss": 0.0022511158604174852,
+        "accuracy": 100.0,
+        "macro_f1": 8.333333333333332,
+        "macro_recall": 8.333333333333332,
+        "false_alarm_rate": null,
+        "samples": 1,
+        "condition": "clean",
+        "snr_db": null,
+        "mean_confidence": 0.9977514147758484,
+        "elapsed_seconds": 0.10581879992969334,
+        "inference_ms_per_audio": 105.81879992969334
+      },
+      "white noise 20 dB": {
+        "loss": 0.003036176785826683,
+        "accuracy": 100.0,
+        "macro_f1": 8.333333333333332,
+        "macro_recall": 8.333333333333332,
+        "false_alarm_rate": null,
+        "samples": 1,
+        "condition": "white noise 20 dB",
+        "snr_db": 20,
+        "mean_confidence": 0.9969684481620789,
+        "elapsed_seconds": 0.030254200100898743,
+        "inference_ms_per_audio": 30.254200100898743,
+        "prediction_change_rate_vs_clean": 0.0
+      },
+      "white noise 10 dB": {
+        "loss": 0.2572498321533203,
+        "accuracy": 100.0,
+        "macro_f1": 8.333333333333332,
+        "macro_recall": 8.333333333333332,
+        "false_alarm_rate": null,
+        "samples": 1,
+        "condition": "white noise 10 dB",
+        "snr_db": 10,
+        "mean_confidence": 0.7731750011444092,
+        "elapsed_seconds": 0.06949110003188252,
+        "inference_ms_per_audio": 69.49110003188252,
+        "prediction_change_rate_vs_clean": 0.0
+      },
+      "white noise 0 dB": {
+        "loss": 1.775346040725708,
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "macro_recall": 0.0,
+        "false_alarm_rate": null,
+        "samples": 1,
+        "condition": "white noise 0 dB",
+        "snr_db": 0,
+        "mean_confidence": 0.3662957549095154,
+        "elapsed_seconds": 0.018103899899870157,
+        "inference_ms_per_audio": 18.103899899870157,
+        "prediction_change_rate_vs_clean": 1.0
+      }
+    }
+  }
+}

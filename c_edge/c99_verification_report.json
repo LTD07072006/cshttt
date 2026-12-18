@@ -1,0 +1,78 @@
+{
+  "model": "CausalCircleMatch-D16 Branch C (W8A8 INT8 + Real Sin/Cos LUT-8bit)",
+  "test_samples": 4890,
+  "pytorch_cpu_1thread_latency": {
+    "mean_ms": 9.0021,
+    "p50_ms": 8.691,
+    "p95_ms": 17.3302
+  },
+  "flash_py_estimate": {
+    "int8_weight_bytes": 3000,
+    "scale_bias_norm_bytes": 670,
+    "lut_bytes": 404,
+    "total_flash_bytes": 4074,
+    "total_flash_kb": 3.98
+  },
+  "conditions": {
+    "clean": {
+      "pytorch": {
+        "accuracy_pct": 94.4,
+        "macro_f1_pct": 94.4,
+        "macro_recall_pct": 94.39,
+        "far_pct": 5.64
+      },
+      "c99": {
+        "accuracy_pct": 94.4,
+        "macro_f1_pct": 94.4,
+        "macro_recall_pct": 94.39,
+        "far_pct": 5.64
+      },
+      "agreement_count": 4890,
+      "agreement_pct": 100.0,
+      "max_logit_abs_diff": 0.08418893814086914,
+      "mean_logit_abs_diff": 9.509291703579947e-05,
+      "c99_runtime_stats": {
+        "N": 4890,
+        "max_stream_diff": 0.0,
+        "max_future_leak": 0.0,
+        "state_struct_bytes": 1792,
+        "full_mean_ms": 12.0398,
+        "full_p50_ms": 11.3266,
+        "full_p95_ms": 18.4413,
+        "total_s": 58.874,
+        "stream_10f_p50_ms": 0.9309,
+        "stream_10f_p95_ms": 5.0814
+      }
+    },
+    "white_10db": {
+      "pytorch": {
+        "accuracy_pct": 87.53,
+        "macro_f1_pct": 87.6,
+        "macro_recall_pct": 87.5,
+        "far_pct": 12.38
+      },
+      "c99": {
+        "accuracy_pct": 87.53,
+        "macro_f1_pct": 87.6,
+        "macro_recall_pct": 87.5,
+        "far_pct": 12.38
+      },
+      "agreement_count": 4890,
+      "agreement_pct": 100.0,
+      "max_logit_abs_diff": 0.08230054378509521,
+      "mean_logit_abs_diff": 4.714238457381725e-05,
+      "c99_runtime_stats": {
+        "N": 4890,
+        "max_stream_diff": 0.0,
+        "max_future_leak": 0.0,
+        "state_struct_bytes": 1792,
+        "full_mean_ms": 10.9936,
+        "full_p50_ms": 10.4796,
+        "full_p95_ms": 15.4427,
+        "total_s": 53.759,
+        "stream_10f_p50_ms": 0.5773,
+        "stream_10f_p95_ms": 1.2852
+      }
+    }
+  }
+}

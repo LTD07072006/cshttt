@@ -1,0 +1,654 @@
+{
+  "task": "gsc_v2",
+  "test_samples": 4890,
+  "calibration_samples": 512,
+  "fp32_baseline_flash_kb": 12.65,
+  "paper_table1_d16": {
+    "accuracy": 94.99,
+    "std": 0.28,
+    "parameters": 3238
+  },
+  "real_bg_files": [
+    "doing_the_dishes.wav",
+    "dude_miaowing.wav",
+    "exercise_bike.wav",
+    "running_tap.wav"
+  ],
+  "branches": {
+    "Branch A (Clean+Speed)": {
+      "checkpoint": "results\\kaggle_causal_u\\outputs\\CausalCircleMatch_D16_gpu_clean_speed.pt",
+      "exported_int8_checkpoint": null,
+      "fp32_causal_clean": {
+        "accuracy": 94.64,
+        "macro_f1": 94.63,
+        "macro_recall": 94.63,
+        "far": 6.25
+      },
+      "fp32_causal_noise10": {
+        "accuracy": 76.93,
+        "macro_f1": 77.08,
+        "macro_recall": 76.89,
+        "far": 9.68
+      },
+      "fp32_causal_robustness": {
+        "white_20db": {
+          "accuracy": 90.92,
+          "macro_f1": 90.94,
+          "macro_recall": 90.91,
+          "far": 8.21
+        },
+        "white_10db": {
+          "accuracy": 76.93,
+          "macro_f1": 77.08,
+          "macro_recall": 76.89,
+          "far": 9.68
+        },
+        "white_5db": {
+          "accuracy": 65.38,
+          "macro_f1": 64.96,
+          "macro_recall": 65.29,
+          "far": 11.64
+        },
+        "white_0db": {
+          "accuracy": 51.57,
+          "macro_f1": 48.88,
+          "macro_recall": 51.45,
+          "far": 15.56
+        },
+        "stretch_08x": {
+          "accuracy": 83.39,
+          "macro_f1": 83.52,
+          "macro_recall": 83.36,
+          "far": 10.29
+        },
+        "stretch_12x": {
+          "accuracy": 81.57,
+          "macro_f1": 82.08,
+          "macro_recall": 81.57,
+          "far": 13.24
+        },
+        "realbg_10db": {
+          "accuracy": 77.28,
+          "macro_f1": 77.51,
+          "macro_recall": 77.23,
+          "far": 10.54
+        },
+        "realbg_5db": {
+          "accuracy": 66.52,
+          "macro_f1": 66.49,
+          "macro_recall": 66.43,
+          "far": 14.22
+        },
+        "realbg_0db": {
+          "accuracy": 53.56,
+          "macro_f1": 52.72,
+          "macro_recall": 53.47,
+          "far": 19.85
+        },
+        "pink_10db": {
+          "accuracy": 89.55,
+          "macro_f1": 89.6,
+          "macro_recall": 89.52,
+          "far": 9.93
+        },
+        "pink_5db": {
+          "accuracy": 82.09,
+          "macro_f1": 82.33,
+          "macro_recall": 82.04,
+          "far": 14.22
+        },
+        "pink_0db": {
+          "accuracy": 68.3,
+          "macro_f1": 68.38,
+          "macro_recall": 68.26,
+          "far": 20.59
+        }
+      },
+      "lut8_only_clean": {
+        "accuracy": 94.64,
+        "macro_f1": 94.63,
+        "macro_recall": 94.63,
+        "far": 6.25
+      },
+      "int8_lut8_clean": {
+        "accuracy": 94.54,
+        "macro_f1": 94.53,
+        "macro_recall": 94.53,
+        "far": 6.62
+      },
+      "int8_lut8_noise10": {
+        "accuracy": 76.67,
+        "macro_f1": 76.74,
+        "macro_recall": 76.63,
+        "far": 10.17
+      },
+      "int8_lut8_stretch08": {
+        "accuracy": 83.48,
+        "macro_f1": 83.58,
+        "macro_recall": 83.44,
+        "far": 10.78
+      },
+      "int8_lut8_stretch12": {
+        "accuracy": 81.51,
+        "macro_f1": 82.0,
+        "macro_recall": 81.51,
+        "far": 13.97
+      },
+      "int8_lut8_robustness": {
+        "white_20db": {
+          "accuracy": 90.76,
+          "macro_f1": 90.77,
+          "macro_recall": 90.74,
+          "far": 8.82
+        },
+        "white_10db": {
+          "accuracy": 76.67,
+          "macro_f1": 76.74,
+          "macro_recall": 76.63,
+          "far": 10.17
+        },
+        "white_5db": {
+          "accuracy": 64.89,
+          "macro_f1": 64.34,
+          "macro_recall": 64.8,
+          "far": 12.62
+        },
+        "white_0db": {
+          "accuracy": 51.88,
+          "macro_f1": 49.17,
+          "macro_recall": 51.76,
+          "far": 16.42
+        },
+        "stretch_08x": {
+          "accuracy": 83.48,
+          "macro_f1": 83.58,
+          "macro_recall": 83.44,
+          "far": 10.78
+        },
+        "stretch_12x": {
+          "accuracy": 81.51,
+          "macro_f1": 82.0,
+          "macro_recall": 81.51,
+          "far": 13.97
+        },
+        "realbg_10db": {
+          "accuracy": 76.93,
+          "macro_f1": 77.06,
+          "macro_recall": 76.88,
+          "far": 10.91
+        },
+        "realbg_5db": {
+          "accuracy": 66.4,
+          "macro_f1": 66.28,
+          "macro_recall": 66.32,
+          "far": 15.56
+        },
+        "realbg_0db": {
+          "accuracy": 53.13,
+          "macro_f1": 52.28,
+          "macro_recall": 53.03,
+          "far": 21.08
+        },
+        "pink_10db": {
+          "accuracy": 89.39,
+          "macro_f1": 89.44,
+          "macro_recall": 89.36,
+          "far": 10.17
+        },
+        "pink_5db": {
+          "accuracy": 81.6,
+          "macro_f1": 81.81,
+          "macro_recall": 81.55,
+          "far": 15.56
+        },
+        "pink_0db": {
+          "accuracy": 68.22,
+          "macro_f1": 68.26,
+          "macro_recall": 68.18,
+          "far": 21.2
+        }
+      },
+      "delta_int8_vs_fp32_causal_pp": -0.1,
+      "delta_int8_vs_paper_mean_pp": -0.45,
+      "flash": {
+        "int8_weight_bytes": 3000,
+        "scale_bias_norm_bytes": 670,
+        "lut_bytes": 404,
+        "total_flash_bytes": 4074,
+        "total_flash_kb": 3.98
+      },
+      "compression_vs_fp32": 3.18,
+      "streaming_verification": {
+        "future_leakage": 0.0,
+        "streaming_chunk_max_error": 0.0,
+        "state_elements": 448,
+        "state_sram_int8_bytes": 448,
+        "state_sram_fp32_bytes": 1792
+      }
+    },
+    "Branch B (Speed+Noise)": {
+      "checkpoint": "results\\kaggle_causal_u\\outputs\\CausalCircleMatch_D16_gpu_speed_noise.pt",
+      "exported_int8_checkpoint": "checkpoints\\int8_export\\gsc_v2\\CausalCircleMatch_D16_branchB_INT8_LUT8.pt",
+      "fp32_causal_clean": {
+        "accuracy": 94.54,
+        "macro_f1": 94.54,
+        "macro_recall": 94.54,
+        "far": 6.13
+      },
+      "fp32_causal_noise10": {
+        "accuracy": 88.02,
+        "macro_f1": 88.06,
+        "macro_recall": 88.0,
+        "far": 12.38
+      },
+      "fp32_causal_robustness": {
+        "white_20db": {
+          "accuracy": 92.33,
+          "macro_f1": 92.32,
+          "macro_recall": 92.32,
+          "far": 8.7
+        },
+        "white_10db": {
+          "accuracy": 88.02,
+          "macro_f1": 88.06,
+          "macro_recall": 88.0,
+          "far": 12.38
+        },
+        "white_5db": {
+          "accuracy": 83.09,
+          "macro_f1": 83.18,
+          "macro_recall": 83.04,
+          "far": 14.46
+        },
+        "white_0db": {
+          "accuracy": 74.23,
+          "macro_f1": 74.36,
+          "macro_recall": 74.19,
+          "far": 23.77
+        },
+        "stretch_08x": {
+          "accuracy": 83.11,
+          "macro_f1": 83.16,
+          "macro_recall": 83.05,
+          "far": 10.91
+        },
+        "stretch_12x": {
+          "accuracy": 81.78,
+          "macro_f1": 82.33,
+          "macro_recall": 81.79,
+          "far": 12.5
+        },
+        "realbg_10db": {
+          "accuracy": 84.66,
+          "macro_f1": 84.86,
+          "macro_recall": 84.63,
+          "far": 11.27
+        },
+        "realbg_5db": {
+          "accuracy": 77.71,
+          "macro_f1": 78.07,
+          "macro_recall": 77.66,
+          "far": 15.44
+        },
+        "realbg_0db": {
+          "accuracy": 66.05,
+          "macro_f1": 66.43,
+          "macro_recall": 66.0,
+          "far": 21.57
+        },
+        "pink_10db": {
+          "accuracy": 91.02,
+          "macro_f1": 91.03,
+          "macro_recall": 91.0,
+          "far": 9.56
+        },
+        "pink_5db": {
+          "accuracy": 86.18,
+          "macro_f1": 86.14,
+          "macro_recall": 86.13,
+          "far": 14.34
+        },
+        "pink_0db": {
+          "accuracy": 77.42,
+          "macro_f1": 77.34,
+          "macro_recall": 77.37,
+          "far": 21.81
+        }
+      },
+      "lut8_only_clean": {
+        "accuracy": 94.54,
+        "macro_f1": 94.54,
+        "macro_recall": 94.54,
+        "far": 6.13
+      },
+      "int8_lut8_clean": {
+        "accuracy": 94.44,
+        "macro_f1": 94.44,
+        "macro_recall": 94.43,
+        "far": 5.76
+      },
+      "int8_lut8_noise10": {
+        "accuracy": 87.87,
+        "macro_f1": 87.93,
+        "macro_recall": 87.85,
+        "far": 12.75
+      },
+      "int8_lut8_stretch08": {
+        "accuracy": 83.05,
+        "macro_f1": 83.11,
+        "macro_recall": 83.0,
+        "far": 11.27
+      },
+      "int8_lut8_stretch12": {
+        "accuracy": 81.49,
+        "macro_f1": 82.08,
+        "macro_recall": 81.5,
+        "far": 12.38
+      },
+      "int8_lut8_robustness": {
+        "white_20db": {
+          "accuracy": 92.23,
+          "macro_f1": 92.21,
+          "macro_recall": 92.22,
+          "far": 8.82
+        },
+        "white_10db": {
+          "accuracy": 87.87,
+          "macro_f1": 87.93,
+          "macro_recall": 87.85,
+          "far": 12.75
+        },
+        "white_5db": {
+          "accuracy": 82.82,
+          "macro_f1": 82.93,
+          "macro_recall": 82.77,
+          "far": 15.81
+        },
+        "white_0db": {
+          "accuracy": 74.15,
+          "macro_f1": 74.24,
+          "macro_recall": 74.11,
+          "far": 23.77
+        },
+        "stretch_08x": {
+          "accuracy": 83.05,
+          "macro_f1": 83.11,
+          "macro_recall": 83.0,
+          "far": 11.27
+        },
+        "stretch_12x": {
+          "accuracy": 81.49,
+          "macro_f1": 82.08,
+          "macro_recall": 81.5,
+          "far": 12.38
+        },
+        "realbg_10db": {
+          "accuracy": 84.56,
+          "macro_f1": 84.74,
+          "macro_recall": 84.52,
+          "far": 11.64
+        },
+        "realbg_5db": {
+          "accuracy": 77.38,
+          "macro_f1": 77.68,
+          "macro_recall": 77.34,
+          "far": 15.32
+        },
+        "realbg_0db": {
+          "accuracy": 65.93,
+          "macro_f1": 66.24,
+          "macro_recall": 65.87,
+          "far": 23.28
+        },
+        "pink_10db": {
+          "accuracy": 90.78,
+          "macro_f1": 90.78,
+          "macro_recall": 90.75,
+          "far": 10.05
+        },
+        "pink_5db": {
+          "accuracy": 86.3,
+          "macro_f1": 86.29,
+          "macro_recall": 86.26,
+          "far": 13.73
+        },
+        "pink_0db": {
+          "accuracy": 77.87,
+          "macro_f1": 77.8,
+          "macro_recall": 77.82,
+          "far": 21.57
+        }
+      },
+      "delta_int8_vs_fp32_causal_pp": -0.1,
+      "delta_int8_vs_paper_mean_pp": -0.55,
+      "flash": {
+        "int8_weight_bytes": 3000,
+        "scale_bias_norm_bytes": 670,
+        "lut_bytes": 404,
+        "total_flash_bytes": 4074,
+        "total_flash_kb": 3.98
+      },
+      "compression_vs_fp32": 3.18,
+      "streaming_verification": {
+        "future_leakage": 0.0,
+        "streaming_chunk_max_error": 0.0,
+        "state_elements": 448,
+        "state_sram_int8_bytes": 448,
+        "state_sram_fp32_bytes": 1792
+      }
+    },
+    "Branch C (Speed+White+Pink)": {
+      "checkpoint": "results\\kaggle_causal_u\\outputs\\CausalCircleMatch_D16_gpu_speed_white_pink.pt",
+      "exported_int8_checkpoint": "checkpoints\\int8_export\\gsc_v2\\CausalCircleMatch_D16_branchC_INT8_LUT8.pt",
+      "fp32_causal_clean": {
+        "accuracy": 94.64,
+        "macro_f1": 94.64,
+        "macro_recall": 94.64,
+        "far": 6.13
+      },
+      "fp32_causal_noise10": {
+        "accuracy": 87.67,
+        "macro_f1": 87.68,
+        "macro_recall": 87.65,
+        "far": 14.22
+      },
+      "fp32_causal_robustness": {
+        "white_20db": {
+          "accuracy": 92.41,
+          "macro_f1": 92.39,
+          "macro_recall": 92.4,
+          "far": 9.19
+        },
+        "white_10db": {
+          "accuracy": 87.67,
+          "macro_f1": 87.68,
+          "macro_recall": 87.65,
+          "far": 14.22
+        },
+        "white_5db": {
+          "accuracy": 83.29,
+          "macro_f1": 83.35,
+          "macro_recall": 83.25,
+          "far": 17.03
+        },
+        "white_0db": {
+          "accuracy": 75.21,
+          "macro_f1": 75.22,
+          "macro_recall": 75.18,
+          "far": 24.63
+        },
+        "stretch_08x": {
+          "accuracy": 83.11,
+          "macro_f1": 83.11,
+          "macro_recall": 83.05,
+          "far": 11.15
+        },
+        "stretch_12x": {
+          "accuracy": 81.86,
+          "macro_f1": 82.35,
+          "macro_recall": 81.85,
+          "far": 12.25
+        },
+        "realbg_10db": {
+          "accuracy": 85.13,
+          "macro_f1": 85.25,
+          "macro_recall": 85.1,
+          "far": 12.38
+        },
+        "realbg_5db": {
+          "accuracy": 78.08,
+          "macro_f1": 78.34,
+          "macro_recall": 78.02,
+          "far": 17.4
+        },
+        "realbg_0db": {
+          "accuracy": 67.4,
+          "macro_f1": 67.55,
+          "macro_recall": 67.33,
+          "far": 23.16
+        },
+        "pink_10db": {
+          "accuracy": 91.02,
+          "macro_f1": 91.01,
+          "macro_recall": 91.0,
+          "far": 10.29
+        },
+        "pink_5db": {
+          "accuracy": 86.71,
+          "macro_f1": 86.68,
+          "macro_recall": 86.67,
+          "far": 15.44
+        },
+        "pink_0db": {
+          "accuracy": 78.96,
+          "macro_f1": 78.92,
+          "macro_recall": 78.9,
+          "far": 21.45
+        }
+      },
+      "lut8_only_clean": {
+        "accuracy": 94.64,
+        "macro_f1": 94.64,
+        "macro_recall": 94.64,
+        "far": 6.13
+      },
+      "int8_lut8_clean": {
+        "accuracy": 94.4,
+        "macro_f1": 94.4,
+        "macro_recall": 94.39,
+        "far": 5.64
+      },
+      "int8_lut8_noise10": {
+        "accuracy": 87.53,
+        "macro_f1": 87.6,
+        "macro_recall": 87.5,
+        "far": 12.38
+      },
+      "int8_lut8_stretch08": {
+        "accuracy": 82.84,
+        "macro_f1": 82.87,
+        "macro_recall": 82.78,
+        "far": 10.91
+      },
+      "int8_lut8_stretch12": {
+        "accuracy": 81.6,
+        "macro_f1": 82.1,
+        "macro_recall": 81.59,
+        "far": 12.01
+      },
+      "int8_lut8_robustness": {
+        "white_20db": {
+          "accuracy": 92.21,
+          "macro_f1": 92.19,
+          "macro_recall": 92.19,
+          "far": 8.82
+        },
+        "white_10db": {
+          "accuracy": 87.53,
+          "macro_f1": 87.6,
+          "macro_recall": 87.5,
+          "far": 12.38
+        },
+        "white_5db": {
+          "accuracy": 82.84,
+          "macro_f1": 82.98,
+          "macro_recall": 82.8,
+          "far": 16.54
+        },
+        "white_0db": {
+          "accuracy": 74.23,
+          "macro_f1": 74.4,
+          "macro_recall": 74.19,
+          "far": 23.28
+        },
+        "stretch_08x": {
+          "accuracy": 82.84,
+          "macro_f1": 82.87,
+          "macro_recall": 82.78,
+          "far": 10.91
+        },
+        "stretch_12x": {
+          "accuracy": 81.6,
+          "macro_f1": 82.1,
+          "macro_recall": 81.59,
+          "far": 12.01
+        },
+        "realbg_10db": {
+          "accuracy": 84.95,
+          "macro_f1": 85.1,
+          "macro_recall": 84.9,
+          "far": 11.52
+        },
+        "realbg_5db": {
+          "accuracy": 77.93,
+          "macro_f1": 78.27,
+          "macro_recall": 77.87,
+          "far": 15.44
+        },
+        "realbg_0db": {
+          "accuracy": 66.56,
+          "macro_f1": 66.91,
+          "macro_recall": 66.49,
+          "far": 23.53
+        },
+        "pink_10db": {
+          "accuracy": 90.59,
+          "macro_f1": 90.62,
+          "macro_recall": 90.56,
+          "far": 9.19
+        },
+        "pink_5db": {
+          "accuracy": 86.46,
+          "macro_f1": 86.49,
+          "macro_recall": 86.41,
+          "far": 12.5
+        },
+        "pink_0db": {
+          "accuracy": 78.57,
+          "macro_f1": 78.59,
+          "macro_recall": 78.5,
+          "far": 20.34
+        }
+      },
+      "delta_int8_vs_fp32_causal_pp": -0.24,
+      "delta_int8_vs_paper_mean_pp": -0.59,
+      "flash": {
+        "int8_weight_bytes": 3000,
+        "scale_bias_norm_bytes": 670,
+        "lut_bytes": 404,
+        "total_flash_bytes": 4074,
+        "total_flash_kb": 3.98
+      },
+      "compression_vs_fp32": 3.18,
+      "streaming_verification": {
+        "future_leakage": 0.0,
+        "streaming_chunk_max_error": 0.0,
+        "state_elements": 448,
+        "state_sram_int8_bytes": 448,
+        "state_sram_fp32_bytes": 1792
+      }
+    }
+  },
+  "locked_final_branch": "Branch C (Speed+White+Pink)",
+  "locked_final_mode": "1-stage non-recursive M^(0) (10 epochs) + Causal + Conv-BN Folding + INT8 W8A8 + LUT-8bit"
+}

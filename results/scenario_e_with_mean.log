@@ -1,0 +1,21 @@
+========================================================================================================================
+SCENARIO E — CPU DEPLOYMENT COST
+========================================================================================================================
+Input: synthetic zero (1 s) | device=cpu | threads=4 | repeats=20 | warmup=5 | FP32
+Each latency column is P50/P99 in ms. I/O is measured as waveform preparation only; checkpoint loading is excluded.
+
+  Model       Params  Checkpoint KB  Frontend ms      Encoder ms       Circular head ms  End-to-end ms    Throughput/s  Peak RAM MB
+  --------------------------------------------------------------------------------------------------------------------
+  Circle-D4       982           23.9        2.06/7.70       7.74/13.30          3.89/6.63     14.51/149.91          68.9        207.5
+      I/O preparation P50/P99=0.02/0.04 ms | components sum=13.69 ms
+  Circle-D8     1,702           26.7        1.49/4.24       6.21/10.78          3.26/5.12      14.86/48.68          67.3        207.9
+      I/O preparation P50/P99=0.02/0.03 ms | components sum=10.96 ms
+  Circle-D16    3,238           33.2        1.50/5.66       8.03/15.17          3.56/6.70      13.12/16.42          76.2        208.8
+      I/O preparation P50/P99=0.01/0.12 ms | components sum=13.09 ms
+  Circle-D32    6,694           47.9        2.10/5.20       7.87/25.60          4.00/5.83      13.50/17.57          74.1        209.6
+      I/O preparation P50/P99=0.02/0.23 ms | components sum=13.96 ms
+  Mean-pool-D16   2,412           31.8        1.62/5.55       6.24/10.04                n/a       9.73/21.67         102.8        209.7
+      I/O preparation P50/P99=0.01/0.03 ms | components sum=11.35 ms
+
+The timing split is frontend + encoder + circular head, while the end-to-end value includes all three model stages.
+Peak RAM is process RSS and therefore includes Python/PyTorch runtime overhead; psutil absence is shown as n/a.

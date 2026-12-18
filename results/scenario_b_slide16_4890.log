@@ -1,0 +1,23 @@
+====================================================================================================================
+SCENARIO B — QUANTITATIVE TEMPORAL SHIFT/SCALE + HYPERPARAMETER ABLATIONS
+====================================================================================================================
+Dataset: GSC v2 official testing split | samples=4,890 | checkpoint=D16_09.pt | params=3,238 | data_seed=59185 | FP32 | device=cpu
+
+Quantitative shift & scale test (selected checkpoint)
+  Condition                         Accuracy   Delta Acc   Macro-F1  Macro-recall  Prediction changes  Confidence  ms/audio
+  ----------------------------------------------------------------------------------------------------------------
+  clean                                 95.24%      +0.00      95.22%         95.23%              0.00%       0.884     0.862
+  random shift +/-50 ms                 95.19%      -0.04      95.18%         95.19%              1.35%       0.882     0.943
+  random shift +/-100 ms                94.81%      -0.43      94.79%         94.80%              2.04%       0.879     0.818
+  random shift +/-200 ms                93.95%      -1.29      93.95%         93.93%              3.17%       0.871     0.811
+  time-stretch 0.8x                     85.66%      -9.57      85.68%         85.61%             14.11%       0.790     0.921
+  time-stretch 0.9x                     93.15%      -2.09      93.14%         93.12%              5.64%       0.860     1.024
+  time-stretch 1.1x                     92.56%      -2.68      92.61%         92.55%              6.32%       0.849     0.935
+  time-stretch 1.2x                     82.94%     -12.29      83.43%         82.93%             16.77%       0.769     0.838
+
+Baseline comparison: SparkNet and BC-ResNet are paper references only; their checkpoints are not bundled in this repository.
+  Supply --baseline NAME=CHECKPOINT to obtain runnable baseline deltas.
+
+Extended hyperparameter ablations skipped (--skip-hyperparameters).
+
+Interpretation: each random shift condition samples a deterministic uniform integer shift in [-N, N] ms for every audio. Baseline deltas are printed only when compatible baseline checkpoints are supplied.

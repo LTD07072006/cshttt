@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; width: 1200px; background: #fff; color: #0f172a; padding: 16px 18px; }
+  .hdr { background: #eff6ff; border-left: 5px solid #1d4ed8; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+  .hdr h1 { font-size: 16.5px; margin-bottom: 3px; }
+  .hdr p { font-size: 12px; color: #334155; }
+  .main { display: grid; grid-template-columns: 660px 1fr; gap: 14px; align-items: start; }
+  .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; }
+  .ctitle { font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+  table.tb { width: 100%; border-collapse: collapse; font-size: 10.8px; }
+  table.tb th, table.tb td { padding: 6px 5px; border-bottom: 1px solid #e2e8f0; text-align: right; }
+  table.tb th:first-child, table.tb td:first-child { text-align: left; }
+  table.tb th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .std { font-size: 9.5px; color: #64748b; }
+  .note { margin-top: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; font-size: 11px; line-height: 1.45; color: #1e293b; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Thực nghiệm bổ sung 2: Chẩn đoán độ bền Circle-D16 gốc trên từng môi trường nhiễu thực tế &amp; nhiễu hồng</h1>
+    <p>Trung bình ± độ lệch chuẩn trên 5 hạt công khai Circle-D16 (<code>D16_09..D16_13</code>, 4.890 mẫu test GSC v2, clean = 94.99%).</p>
+  </div>
+  <div class="main">
+    <div class="card">
+      <div class="ctitle">(a) Độ chính xác trung bình theo mức SNR (Sạch → 20 → 10 → 5 → 0 dB)</div>
+      <svg width="100%" height="395.0" viewBox="0 0 640.0 395.0">
+        <line x1="46.0" y1="363.0" x2="626.0" y2="363.0" stroke="#e2e8f0" stroke-width="1"/><text x="40.0" y="366.5" text-anchor="end" font-size="10" fill="#475569">30%</text><line x1="46.0" y1="313.7" x2="626.0" y2="313.7" stroke="#e2e8f0" stroke-width="1"/><text x="40.0" y="317.2" text-anchor="end" font-size="10" fill="#475569">40%</text><line x1="46.0" y1="264.4" x2="626.0" y2="264.4" stroke="#e2e8f0" stroke-width="1"/><text x="40.0" y="267.9" text-anchor="end" font-size="10" fill="#475569">50%</text><line x1="46.0" y1="215.1" x2="626.0" y2="215.1" stroke="#e2e8f0" stroke-width="1"/><text x="40.0" y="218.6" text-anchor="end" font-size="10" fill="#475569">60%</text><line x1="46.0" y1="165.9" x2="626.0" y2="165.9" stroke="#e2e8f0" stroke-width="1"/><text x="40.0" y="169.4" text-anchor="end" font-size="10" fill="#475569">70%</text><line x1="46.0" y1="116.6" x2="626.0" y2="116.6" stroke="#e2e8f0" stroke-width="1"/><text x="40.0" y="120.1" text-anchor="end" font-size="10" fill="#475569">80%</text><line x1="46.0" y1="67.3" x2="626.0" y2="67.3" stroke="#e2e8f0" stroke-width="1"/><text x="40.0" y="70.8" text-anchor="end" font-size="10" fill="#475569">90%</text><line x1="46.0" y1="18.0" x2="626.0" y2="18.0" stroke="#e2e8f0" stroke-width="1"/><text x="40.0" y="21.5" text-anchor="end" font-size="10" fill="#475569">100%</text><line x1="46.0" y1="18.0" x2="46.0" y2="363.0" stroke="#f1f5f9" stroke-width="1"/><text x="46.0" y="379.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Sạch</text><line x1="191.0" y1="18.0" x2="191.0" y2="363.0" stroke="#f1f5f9" stroke-width="1"/><text x="191.0" y="379.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">20 dB</text><line x1="336.0" y1="18.0" x2="336.0" y2="363.0" stroke="#f1f5f9" stroke-width="1"/><text x="336.0" y="379.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">10 dB</text><line x1="481.0" y1="18.0" x2="481.0" y2="363.0" stroke="#f1f5f9" stroke-width="1"/><text x="481.0" y="379.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">5 dB</text><line x1="626.0" y1="18.0" x2="626.0" y2="363.0" stroke="#f1f5f9" stroke-width="1"/><text x="626.0" y="379.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">0 dB</text>
+        <text x="336.0" y="392.0" text-anchor="middle" font-size="10.5" fill="#334155">Mức tỷ số tín hiệu trên nhiễu (SNR)</text>
+        <polyline points="46.0,42.7 191.0,49.0 336.0,70.8 481.0,109.6 626.0,185.7" fill="none" stroke="#db2777" stroke-width="2.8"/><circle cx="46.0" cy="42.7" r="3.6" fill="#db2777" stroke="#fff" stroke-width="1.2"/><circle cx="191.0" cy="49.0" r="3.6" fill="#db2777" stroke="#fff" stroke-width="1.2"/><circle cx="336.0" cy="70.8" r="3.6" fill="#db2777" stroke="#fff" stroke-width="1.2"/><circle cx="481.0" cy="109.6" r="3.6" fill="#db2777" stroke="#fff" stroke-width="1.2"/><circle cx="626.0" cy="185.7" r="3.6" fill="#db2777" stroke="#fff" stroke-width="1.2"/><polyline points="46.0,42.7 191.0,72.7 336.0,132.8 481.0,188.3 626.0,255.7" fill="none" stroke="#7c3aed" stroke-width="2.0"/><circle cx="46.0" cy="42.7" r="3.6" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/><circle cx="191.0" cy="72.7" r="3.6" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/><circle cx="336.0" cy="132.8" r="3.6" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/><circle cx="481.0" cy="188.3" r="3.6" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/><circle cx="626.0" cy="255.7" r="3.6" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/><polyline points="46.0,42.7 191.0,73.2 336.0,156.7 481.0,221.4 626.0,285.5" fill="none" stroke="#d97706" stroke-width="2.0"/><circle cx="46.0" cy="42.7" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"/><circle cx="191.0" cy="73.2" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"/><circle cx="336.0" cy="156.7" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"/><circle cx="481.0" cy="221.4" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"/><circle cx="626.0" cy="285.5" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"/><polyline points="46.0,42.7 191.0,66.6 336.0,129.7 481.0,192.7 626.0,273.5" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-dasharray="5,3"/><circle cx="46.0" cy="42.7" r="3.6" fill="#0f172a" stroke="#fff" stroke-width="1.2"/><circle cx="191.0" cy="66.6" r="3.6" fill="#0f172a" stroke="#fff" stroke-width="1.2"/><circle cx="336.0" cy="129.7" r="3.6" fill="#0f172a" stroke="#fff" stroke-width="1.2"/><circle cx="481.0" cy="192.7" r="3.6" fill="#0f172a" stroke="#fff" stroke-width="1.2"/><circle cx="626.0" cy="273.5" r="3.6" fill="#0f172a" stroke="#fff" stroke-width="1.2"/><polyline points="46.0,42.7 191.0,56.5 336.0,96.2 481.0,154.6 626.0,257.6" fill="none" stroke="#2563eb" stroke-width="2.0"/><circle cx="46.0" cy="42.7" r="3.6" fill="#2563eb" stroke="#fff" stroke-width="1.2"/><circle cx="191.0" cy="56.5" r="3.6" fill="#2563eb" stroke="#fff" stroke-width="1.2"/><circle cx="336.0" cy="96.2" r="3.6" fill="#2563eb" stroke="#fff" stroke-width="1.2"/><circle cx="481.0" cy="154.6" r="3.6" fill="#2563eb" stroke="#fff" stroke-width="1.2"/><circle cx="626.0" cy="257.6" r="3.6" fill="#2563eb" stroke="#fff" stroke-width="1.2"/><polyline points="46.0,42.7 191.0,61.0 336.0,129.0 481.0,201.1 626.0,287.5" fill="none" stroke="#059669" stroke-width="2.0"/><circle cx="46.0" cy="42.7" r="3.6" fill="#059669" stroke="#fff" stroke-width="1.2"/><circle cx="191.0" cy="61.0" r="3.6" fill="#059669" stroke="#fff" stroke-width="1.2"/><circle cx="336.0" cy="129.0" r="3.6" fill="#059669" stroke="#fff" stroke-width="1.2"/><circle cx="481.0" cy="201.1" r="3.6" fill="#059669" stroke="#fff" stroke-width="1.2"/><circle cx="626.0" cy="287.5" r="3.6" fill="#059669" stroke="#fff" stroke-width="1.2"/><polyline points="46.0,42.7 191.0,61.2 336.0,149.8 481.0,226.4 626.0,303.8" fill="none" stroke="#dc2626" stroke-width="2.8"/><circle cx="46.0" cy="42.7" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1.2"/><circle cx="191.0" cy="61.2" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1.2"/><circle cx="336.0" cy="149.8" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1.2"/><circle cx="481.0" cy="226.4" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1.2"/><circle cx="626.0" cy="303.8" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="ctitle">(b) Chi tiết từng loại tạp âm (5-seed mean Circle-D16)</div>
+      <table class="tb">
+        <thead>
+          <tr>
+            <th>Loại nhiễu</th>
+            <th>20 dB</th>
+            <th>10 dB (±đlc)</th>
+            <th>FAR 10dB</th>
+            <th>0 dB (±đlc)</th>
+            <th>F1 0dB</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="sw" style="background:#db2777"></span>Nhiễu hồng (pink_noise.wav)</td><td>93.70%</td><td><strong>89.28%</strong> <span class="std">±1.15</span></td><td>10.32%</td><td><strong>65.97%</strong> <span class="std">±3.65</span></td><td>66.35%</td></tr><tr><td><span class="sw" style="background:#7c3aed"></span>Tiếng mèo (dude_miaowing)</td><td>88.90%</td><td><strong>76.70%</strong> <span class="std">±2.05</span></td><td>11.50%</td><td><strong>51.78%</strong> <span class="std">±3.59</span></td><td>51.35%</td></tr><tr><td><span class="sw" style="background:#d97706"></span>Vòi nước (running_tap)</td><td>88.81%</td><td><strong>71.85%</strong> <span class="std">±2.27</span></td><td>11.62%</td><td><strong>45.73%</strong> <span class="std">±4.41</span></td><td>42.88%</td></tr><tr><td><span class="sw" style="background:#0f172a"></span>Hỗn hợp 4 tạp âm thật</td><td>90.13%</td><td><strong>77.33%</strong> <span class="std">±1.91</span></td><td>11.00%</td><td><strong>48.16%</strong> <span class="std">±3.17</span></td><td>47.34%</td></tr><tr><td><span class="sw" style="background:#2563eb"></span>Rửa bát (doing_the_dishes)</td><td>92.18%</td><td><strong>84.14%</strong> <span class="std">±0.35</span></td><td>13.85%</td><td><strong>51.39%</strong> <span class="std">±2.71</span></td><td>52.47%</td></tr><tr><td><span class="sw" style="background:#059669"></span>Xe đạp tập (exercise_bike)</td><td>91.28%</td><td><strong>77.48%</strong> <span class="std">±3.30</span></td><td>11.86%</td><td><strong>45.32%</strong> <span class="std">±5.40</span></td><td>42.60%</td></tr><tr><td><span class="sw" style="background:#dc2626"></span>Nhiễu trắng (Gaussian)</td><td>91.23%</td><td><strong>73.26%</strong> <span class="std">±4.76</span></td><td>11.22%</td><td><strong>42.02%</strong> <span class="std">±6.61</span></td><td>38.29%</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <strong>Nhận xét chẩn đoán trước cải tiến (trên trung bình 5 hạt Circle-D16):</strong>
+        <br/>• <strong>Vòi nước (<code>running_tap</code>) gây suy giảm mạnh ở 10 dB:</strong> Đạt <strong>71.85%</strong> (thấp hơn cả nhiễu trắng <strong>73.26%</strong>) và giảm còn <strong>45.73%</strong> ở 0 dB.
+        <br/>• <strong>Xe đạp tập (<code>exercise_bike</code>) giảm sâu nhất trong 4 tạp âm thật ở 0 dB:</strong> Đạt <strong>45.32% ± 5.40%</strong> (Macro-F1 <strong>42.60%</strong>) do nhiễu cơ khí liên tục dải trung–thấp làm méo kéo dài phổ log-Mel.
+        <br/>• <strong>Rửa bát, tiếng mèo &amp; nhiễu hồng:</strong> Ít gắt hơn ở 10 dB (<strong>84.14%</strong>, <strong>76.70%</strong>, <strong>89.28%</strong>), nhưng tại 0 dB vẫn mất <strong>29–44 đpt</strong> so với nền sạch (94.99%).
+      </div>
+    </div>
+  </div>
+</body>
+</html>
